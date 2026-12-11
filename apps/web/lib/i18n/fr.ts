@@ -197,6 +197,21 @@ export const fr = {
       unverifiedHint: "Extrait pas encore vérifié sur le texte officiel. Consultez la source avant de vous y fier.",
       verified: "Vérifié",
     },
+    pieces: {
+      title: (deed: string) => `Pièces du dossier · ${deed}`,
+      count: (received: number, total: number) => `${received} / ${total} pièces reçues`,
+      received: "Reçue",
+      missing: "Manquante",
+      receivedOn: (name: string, date: string) => `${name}, reçue le ${date}`,
+      missingHint: "À demander au client avant le rendez-vous.",
+      missingSummary: (n: number) =>
+        n === 0
+          ? "Toutes les pièces sont réunies."
+          : n === 1
+            ? "1 pièce manquante à demander au client."
+            : `${n} pièces manquantes à demander au client.`,
+      listLabel: "Liste des pièces",
+    },
     draft: {
       title: "Rédaction",
       description: "Premier projet de mise en demeure, construit à partir du brief et de ses seuls articles cités. À relire et valider.",

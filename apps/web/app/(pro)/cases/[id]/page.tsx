@@ -7,10 +7,12 @@ import {
   BriefTab,
   DocumentsTab,
   DraftTab,
+  PiecesTab,
   tabsFor,
   type CaseTab,
 } from "@/components/case/case-tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { checklistStatus } from "@/lib/checklists";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { briefTypeLabel, getCase } from "@/lib/queries";
@@ -40,6 +42,7 @@ async function Case({
   const tab: CaseTab = tabs.find((x) => x === sp.tab) ?? "brief";
   const typeLabel = briefTypeLabel(content);
   const documents = content.kind === "lawyer" ? content.documents : content.documentsInHand;
+  const pieces = content.kind === "notary" ? checklistStatus(content) : undefined;
 
   return (
     <div className="flex flex-col gap-4 pb-6">
@@ -105,6 +108,10 @@ async function Case({
                   <span className="ml-1.5 text-xs opacity-70">{content.citedArticles.length}</span>
                 ) : x === "documents" ? (
                   <span className="ml-1.5 text-xs opacity-70">{documents.length}</span>
+                ) : x === "pieces" && pieces ? (
+                  <span className="ml-1.5 text-xs opacity-70">
+                    {pieces.received}/{pieces.total}
+                  </span>
                 ) : null}
               </Link>
             ))}
@@ -113,6 +120,7 @@ async function Case({
           {tab === "brief" ? <BriefTab brief={content} /> : null}
           {tab === "documents" ? <DocumentsTab brief={content} /> : null}
           {tab === "articles" ? <ArticlesTab articles={content.citedArticles} /> : null}
+          {tab === "pieces" && content.kind === "notary" ? <PiecesTab brief={content} /> : null}
           {tab === "draft" ? <DraftTab caseId={found.id} /> : null}
         </section>
       </div>

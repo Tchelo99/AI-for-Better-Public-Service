@@ -65,3 +65,10 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Decisions:** Added the `/cases` list now since the sidebar already links to it. Tabs: lawyer gets Brief / Documents / Articles cités / Rédaction, notary gets Brief / Documents / Articles cités (Pièces added in T9). Notary document types are labelled from the checklist items; lawyer types from the dictionary, raw code as fallback. A case of another professional returns the case not-found page.
 - **Verified:** typecheck, lint, test (49), build pass. Browser: accepted Yasmine, case page shows header, summary, 4 Law 90-11 articles each "À vérifier" with joradp.dz links, 3 documents, Rédaction button; lawyer opening the notary case gets "Dossier introuvable"; notary sees Rachid's parties, asset, operation and labelled documents. DB reseeded afterwards.
 - **Leftovers:** Articles still unverified placeholders (see Blocked). `/cases/[id]/draft` arrives in T11.
+
+### 2026-12-11 · T9 Notary Pièces tab
+
+- **Changed:** `lib/checklists/index.ts` `checklistStatus(brief)` (each checklist item received when a document in hand has its id as type, otherwise missing; returns items, received, total), `lib/checklists/checklists.test.ts` (3 tests). `components/case/case-tabs.tsx` `PiecesTab` (FR-17: "x / y pièces reçues", progress bar, received items with the matching document and date, missing items highlighted in amber with "À demander au client avant le rendez-vous", "Liste indicative, à valider par un notaire." note). Case page shows the Pièces tab for notary cases with an x/y count in the tab. Dictionary: `cases.pieces`.
+- **Decisions:** An item neither in hand nor listed in `documentsMissing` still counts as missing: the checklist, not the brief, is the reference.
+- **Verified:** typecheck, lint, test (52), build pass. Browser (notary account): accepted Nadia's apartment brief, Pièces shows "5 / 7 pièces reçues" with the negative mortgage certificate and property tax certificate highlighted as missing (AC-7); Rachid's inheritance shows "3 / 6". DB reseeded afterwards.
+- **Leftovers:** Checklists still unvalidated by a notary (see Blocked).

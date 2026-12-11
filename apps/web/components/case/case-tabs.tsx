@@ -1,10 +1,19 @@
 import Link from "next/link";
-import { FileText, CalendarDays, Users, HelpCircle } from "lucide-react";
+import {
+  CalendarDays,
+  CircleAlert,
+  CircleCheck,
+  FileText,
+  HelpCircle,
+  Info,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Brief, DocumentRef, LawyerBrief, NotaryBrief } from "@/lib/brief";
-import { getChecklist } from "@/lib/checklists";
+import { checklistStatus, getChecklist } from "@/lib/checklists";
 import { formatDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { CitationCard } from "./citation-card";
 
 export const CASE_TABS = ["brief", "documents", "articles", "pieces", "draft"] as const;
@@ -14,7 +23,7 @@ export type CaseTab = (typeof CASE_TABS)[number];
 export function tabsFor(kind: Brief["kind"]): CaseTab[] {
   return kind === "lawyer"
     ? ["brief", "documents", "articles", "draft"]
-    : ["brief", "documents", "articles"]; // Pièces tab arrives with T9 (FR-17)
+    : ["brief", "documents", "articles", "pieces"];
 }
 
 function Section({
@@ -196,5 +205,92 @@ export function DraftTab({ caseId }: { caseId: string }) {
         <Link href={`/cases/${caseId}/draft`}>{t.cases.draft.cta}</Link>
       </Button>
     </Section>
+  );
+}
+
+/** Pièces tab, notary (FR-17): checklist for the deed type, received vs missing. */
+export function PiecesTab({ brief }: { brief: NotaryBrief }) {
+  const { checklist, items, received, total } = checklistStatus(brief);
+  const missing = total - received;
+  return (
+    <section className="rounded-xl border bg-background p-5">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-sans text-sm font-semibold">
+            {t.cases.pieces.title(t.deedTypes[brief.deedType])}
+          </h2>
+          <p
+            className={cn(
+              "mt-0.5 text-xs",
+              missing > 0 ? "text-amber-900" : "text-brand",
+            )}
+          >
+            {t.cases.pieces.missingSummary(missing)}
+          </p>
+        </div>
+        <p className="text-2xl font-medium tabular-nums">
+          {t.cases.pieces.count(received, total)}
+        </p>
+      </header>
+
+      <div
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={received}
+        aria-label={t.cases.pieces.count(received, total)}
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
+      >
+        <div
+          className="h-full rounded-full bg-brand"
+          style={{ width: `${total ? (received / total) * 100 : 0}%` }}
+        />
+      </div>
+
+      <ul aria-label={t.cases.pieces.listLabel} className="mt-5 flex flex-col gap-2">
+        {items.map((item) =>
+          item.status === "received" ? (
+            <li key={item.id} className="flex items-start gap-3 rounded-lg border px-3 py-2.5">
+              <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="font-medium">{item.label}</p>
+                {item.document ? (
+                  <p className="text-xs text-muted-foreground">
+                    {t.cases.pieces.receivedOn(
+                      item.document.name,
+                      formatDate(item.document.receivedAt),
+                    )}
+                  </p>
+                ) : null}
+              </div>
+              <span className="rounded-full border border-brand/20 bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-brand">
+                {t.cases.pieces.received}
+              </span>
+            </li>
+          ) : (
+            <li
+              key={item.id}
+              className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2.5"
+            >
+              <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" />
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="font-medium text-amber-950">{item.label}</p>
+                <p className="text-xs text-amber-900">{t.cases.pieces.missingHint}</p>
+              </div>
+              <span className="rounded-full border border-amber-300 bg-white px-2 py-0.5 text-[11px] font-medium text-amber-900">
+                {t.cases.pieces.missing}
+              </span>
+            </li>
+          ),
+        )}
+      </ul>
+
+      {!checklist.validatedByNotary ? (
+        <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Info aria-hidden className="size-3.5" />
+          {checklist.validationNote}
+        </p>
+      ) : null}
+    </section>
   );
 }

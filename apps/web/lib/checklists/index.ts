@@ -5,7 +5,12 @@
  * `documentsMissing[]`).
  */
 import { z } from "zod";
-import { DeedTypeSchema, type DeedType } from "@/lib/brief";
+import {
+  DeedTypeSchema,
+  type DeedType,
+  type DocumentRef,
+  type NotaryBrief,
+} from "@/lib/brief";
 import apartmentSale from "./apartment_sale.json";
 import inheritance from "./inheritance.json";
 
@@ -31,4 +36,27 @@ const CHECKLISTS: Record<DeedType, Checklist> = {
 
 export function getChecklist(deedType: DeedType): Checklist {
   return CHECKLISTS[deedType];
+}
+
+export type ChecklistItemStatus = ChecklistItem & {
+  status: "received" | "missing";
+  /** The client's document matching this item, when received. */
+  document?: DocumentRef;
+};
+
+/**
+ * Checklist completeness for a notary brief (FR-17). An item is received when a
+ * document in hand has its id as type; every other item is missing, whether the
+ * brief lists it in `documentsMissing` or not.
+ */
+export function checklistStatus(brief: NotaryBrief) {
+  const checklist = getChecklist(brief.deedType);
+  const items: ChecklistItemStatus[] = checklist.items.map((item) => {
+    const document = brief.documentsInHand.find((d) => d.type === item.id);
+    return document
+      ? { ...item, status: "received", document }
+      : { ...item, status: "missing" };
+  });
+  const received = items.filter((i) => i.status === "received").length;
+  return { checklist, items, received, total: items.length };
 }
