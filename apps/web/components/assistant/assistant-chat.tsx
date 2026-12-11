@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp, Loader2, ShieldAlert } from "lucide-react";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { askAssistantAction } from "@/app/(pro)/assistant/actions";
 import { CitationCard, ConfidenceBadge } from "@/components/case/citation-card";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,12 @@ export function AssistantChat({ initialQuestion = "" }: { initialQuestion?: stri
   const [input, setInput] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [pending, startTransition] = useTransition();
+  const endRef = useRef<HTMLDivElement>(null);
+
+  // Keep the newest question or answer in view, above the composer.
+  useEffect(() => {
+    if (turns.length) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [turns]);
 
   function ask(question: string) {
     const q = question.trim();
@@ -83,7 +89,7 @@ export function AssistantChat({ initialQuestion = "" }: { initialQuestion?: stri
           e.preventDefault();
           ask(input);
         }}
-        className="sticky bottom-4 flex items-end gap-2 rounded-2xl border bg-background p-3 shadow-sm"
+        className="flex items-end gap-2 rounded-2xl border bg-background p-3 shadow-sm focus-within:border-brand/40"
       >
         <textarea
           value={input}
@@ -104,6 +110,7 @@ export function AssistantChat({ initialQuestion = "" }: { initialQuestion?: stri
         </Button>
       </form>
       <p className="text-center text-xs text-muted-foreground">{t.app.disclaimer}</p>
+      <div ref={endRef} aria-hidden />
     </div>
   );
 }
