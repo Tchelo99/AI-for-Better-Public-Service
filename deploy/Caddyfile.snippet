@@ -1,0 +1,7 @@
+# Site block to append to the VM's existing Caddyfile (one block, nothing else changes).
+# Replace {$PUBLIC_HOST} with the hostname from deploy/.env.deploy, or export
+# PUBLIC_HOST in the Caddy container's environment.
+{$PUBLIC_HOST} {
+	encode zstd gzip
+	reverse_proxy tajma3t-web:3000
+}

@@ -101,3 +101,8 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Decisions:** Loading skeletons were already in place on every page (Suspense fallbacks for home, inbox, cases, case, draft) and inbox / cases / recent cases / draft already had empty states, so no `loading.tsx` added. The skip link uses translate and opacity rather than `sr-only`, which conflicted with fixed positioning in Tailwind 4.
 - **Verified:** typecheck, lint, test (85), build pass. Browser: Tab on home focuses the skip link, Enter moves focus to `main`; focusing "Trouver un article" shows its tooltip; Yasmine's case with a draft shows "Ouvrir le projet", Karim's case shows "Aucun article source dans ce brief : rédaction impossible."; an unknown URL returns 404 with the French page. DB reseeded afterwards.
 - **Leftovers:** The error boundary was type-checked and built but not triggered in the browser. Contrast AA not measured with a tool (brand green on white and muted text look fine by eye); worth a check in T15.
+
+### 2026-12-12 · T14 Docker image and compose
+
+- **Changed:** Multi-stage `Dockerfile` (Next standalone, node 24 alpine, non-root), `deploy/tajma3t-entrypoint.sh`, `db/bootstrap.ts` bundled by `pnpm db:bundle` (migrate, seed fictional data only when the DB is empty), `docker-compose.yml` (project `tajma3t`, no public port, external Caddy network from env, volume `tajma3t_data`), `deploy/Caddyfile.snippet`, `deploy/.env.deploy.example`, `deploy/README.md`, `.dockerignore`, `.gitattributes`.
+- **Decisions:** Per the user, no local Docker run: the image is built and verified directly on the VM (T16). Bootstrap verified locally on a temp DB (seeds once, keeps data on restart).

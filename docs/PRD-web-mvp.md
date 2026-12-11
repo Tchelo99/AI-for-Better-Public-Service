@@ -189,7 +189,7 @@ Each task is small and ends verified. Tick the box when done and note anything i
 - [x] T11 Draft page: TipTap editor, citation chips, side panel, autosave, regenerate, banner (FR-18 to FR-21, FR-23).
 - [x] T12 Print stylesheet + Export PDF (FR-22).
 - [x] T13 Polish: empty states, loading skeletons, keyboard focus, "bientôt" items.
-- [ ] T14 Container: multi-stage Dockerfile (standalone, non-root), `docker-compose.yml` per section 9b (external Caddy network, named volume, env file, no public port), seed-on-empty entrypoint, `deploy/Caddyfile.snippet`, `deploy/README.md`, `deploy/.env.deploy.example`; `deploy/.env.deploy` git-ignored. Verify locally with `docker compose up`.
+- [x] T14 Container: multi-stage Dockerfile (standalone, non-root), `docker-compose.yml` per section 9b (external Caddy network, named volume, env file, no public port), seed-on-empty entrypoint, `deploy/Caddyfile.snippet`, `deploy/README.md`, `deploy/.env.deploy.example`; `deploy/.env.deploy` git-ignored. Verify locally with `docker compose up`.
 - [ ] T15 Walk through AC-1 to AC-8 locally and fix gaps.
 - [ ] T16 Deploy to the VM (ask the team first): copy/build, `docker compose up -d`, add the Caddy site block, `caddy validate` then reload, smoke-test the HTTPS URL, check AC-9.
 

@@ -1,0 +1,40 @@
+# Tajma3t web app on the shared team VM (PRD section 9b).
+# No public port: the existing Caddy reaches tajma3t-web:3000 over its Docker network.
+# Usage: docker compose --env-file deploy/.env.deploy up -d --build
+name: tajma3t
+
+services:
+  tajma3t-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tajma3t-web:latest
+    container_name: tajma3t-web
+    restart: unless-stopped
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_DRAFT_MODEL: ${ANTHROPIC_DRAFT_MODEL:-}
+    volumes:
+      - tajma3t_data:/data
+    networks:
+      - caddy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  tajma3t_data:
+    name: tajma3t_data
+
+networks:
+  caddy:
+    name: ${CADDY_NETWORK:?set CADDY_NETWORK in deploy/.env.deploy}
+    external: true

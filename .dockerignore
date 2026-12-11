@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/dist
+apps/web/data
+**/*.db*
+**/.env*
+deploy/.env.deploy
+.git
+.claude
+docs
+pitch
