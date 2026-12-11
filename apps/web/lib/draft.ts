@@ -3,7 +3,7 @@
  * Credentials come from the environment (ANTHROPIC_API_KEY), never from the repo.
  * ANTHROPIC_DRAFT_MODEL may override the model (e.g. claude-opus-5-5).
  * Gateway (e.g. OpenRouter): set ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN and a gateway
- * model id (e.g. anthropic/claude-haiku-5.5); server-side fallbacks are then turned off.
+ * model id (e.g. deepseek/deepseek-v4.1-flash); server-side fallbacks are then turned off.
  */
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
