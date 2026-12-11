@@ -188,3 +188,62 @@
     outline-offset: 1px;
   }
 }
+
+/* Export PDF (T12, FR-22): the draft prints as a plain A4 letter. */
+@media print {
+  @page {
+    size: A4;
+    margin: 2.2cm 2cm;
+  }
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+  nextjs-portal {
+    display: none;
+  }
+  .draft-letter {
+    font-size: 11.5pt;
+  }
+  .draft-letter > h1 {
+    margin: 0 0 1.2em;
+    font-size: 15pt;
+    font-weight: 600;
+  }
+  .draft-letter .draft-prose {
+    min-height: 0;
+    padding: 0;
+    font-size: 11.5pt;
+    line-height: 1.55;
+  }
+  .draft-letter .draft-prose [data-citation] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  .draft-letter h2,
+  .draft-letter h3,
+  .draft-letter li {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+  .draft-letter > footer {
+    margin-top: 2em;
+    padding-top: 0.8em;
+    border-top: 1px solid #999;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+  .draft-letter > footer h2 {
+    margin-bottom: 0.4em;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .draft-letter > footer li {
+    overflow-wrap: anywhere;
+  }
+}

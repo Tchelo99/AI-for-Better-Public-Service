@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, FileText, RefreshCw, Sparkles, X } from "lucide-react";
+import { AlertTriangle, FileText, Printer, RefreshCw, Sparkles, X } from "lucide-react";
 import {
   generateDraftAction,
   updateDraftAction,
@@ -23,7 +23,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Citation, Confidence, DraftCitation } from "@/lib/brief";
 import { keepUsedCitations } from "@/lib/drafting/markdown";
-import { formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { DraftEditor } from "./draft-editor";
 
@@ -197,13 +197,33 @@ function Editor({
           )}
           <SaveStatus state={save} />
         </div>
-        <RegenerateButton disabled={generating} onConfirm={onRegenerate} />
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={generating}
+            onClick={async () => {
+              // FR-22: save pending edits, then the browser prints the letter view.
+              await flush();
+              window.print();
+            }}
+          >
+            <Printer aria-hidden />
+            {d.exportPdf}
+          </Button>
+          <RegenerateButton disabled={generating} onConfirm={onRegenerate} />
+        </div>
       </div>
-      {error && <ErrorText code={error} />}
+      {error && (
+        <div className="print:hidden">
+          <ErrorText code={error} />
+        </div>
+      )}
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="relative flex flex-col gap-3">
-          <article className="rounded-2xl border bg-background shadow-sm">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_22rem] print:block">
+        <div className="relative flex flex-col gap-3 print:block">
+          <article className="draft-letter rounded-2xl border bg-background shadow-sm print:rounded-none print:border-0 print:shadow-none">
+            <h1 className="hidden print:block">{title}</h1>
             <label htmlFor="draft-title" className="sr-only">
               {d.titleLabel}
             </label>
@@ -216,7 +236,7 @@ function Editor({
                 latest.current.title = e.target.value;
                 schedule();
               }}
-              className="w-full rounded-t-2xl border-b bg-transparent px-8 pt-6 pb-4 font-heading text-2xl outline-none focus-visible:bg-muted/40"
+              className="w-full rounded-t-2xl border-b bg-transparent px-8 pt-6 pb-4 font-heading text-2xl outline-none focus-visible:bg-muted/40 print:hidden"
             />
             <DraftEditor
               bodyMarkdown={draft.bodyMarkdown}
@@ -229,6 +249,26 @@ function Editor({
               }}
               onCitation={setSelected}
             />
+            {/* Print only: every [n] in the letter resolves to its official text. */}
+            {citations.length > 0 && (
+              <footer className="hidden print:block">
+                <h2>{d.references}</h2>
+                <ol>
+                  {citations.map((c) => {
+                    const a = byId.get(c.articleId);
+                    if (!a) return null;
+                    return (
+                      <li key={c.marker}>
+                        <span>{c.marker}</span>{" "}
+                        {d.referenceLine(a.textRef, a.article, a.textName, formatDate(a.textDate))}
+                        {" — "}
+                        {a.url}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </footer>
+            )}
           </article>
           {generating && (
             <div

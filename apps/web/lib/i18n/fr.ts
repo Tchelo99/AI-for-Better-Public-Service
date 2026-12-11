@@ -246,6 +246,10 @@ export const fr = {
         orderedList: "Liste numérotée",
       },
       regenerate: "Régénérer",
+      exportPdf: "Exporter PDF",
+      references: "Références",
+      referenceLine: (textRef: string, article: string, textName: string, date: string) =>
+        `${textRef}, art. ${article} (${textName}, ${date})`,
       regenerateDialog: {
         title: "Régénérer le projet ?",
         description:
