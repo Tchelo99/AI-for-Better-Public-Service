@@ -5,10 +5,16 @@
  */
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { CaseSchema, DeclineReasonSchema, type DeclineReason } from "@/lib/brief";
+import {
+  CaseSchema,
+  DeclineReasonSchema,
+  DraftSchema,
+  type DeclineReason,
+  type DraftCitation,
+} from "@/lib/brief";
 import type { Db } from "./client";
-import { getBrief, getCaseIdForBrief } from "./queries";
-import { briefs, cases } from "./schema";
+import { getBrief, getCase, getCaseIdForBrief } from "./queries";
+import { briefs, cases, drafts } from "./schema";
 
 export class BriefActionError extends Error {
   constructor(
@@ -85,4 +91,38 @@ export function declineBrief(
     })
     .where(and(eq(briefs.id, briefId), eq(briefs.professionalId, professionalId)))
     .run();
+}
+
+/**
+ * Stores the generated draft of a case (FR-26). One draft per case: a new
+ * generation replaces the previous one (FR-21 "Régénérer"). Only the professional
+ * who owns the case can write it.
+ */
+export function saveDraft(
+  db: Db,
+  professionalId: string,
+  caseId: string,
+  draft: { title: string; bodyMarkdown: string; citations: DraftCitation[]; model: string },
+  now: Date = new Date(),
+): { draftId: string } {
+  const found = getCase(db, professionalId, caseId);
+  if (!found) throw new BriefActionError("not_found", `Case ${caseId} not found`);
+  if (found.brief.content.kind !== "lawyer") {
+    throw new BriefActionError("not_found", `Case ${caseId} has no lawyer brief`);
+  }
+
+  const at = now.toISOString();
+  const row = DraftSchema.parse({
+    id: `draft-${randomUUID()}`,
+    caseId,
+    kind: "mise_en_demeure",
+    ...draft,
+    createdAt: at,
+    updatedAt: at,
+  });
+  db.transaction((tx) => {
+    tx.delete(drafts).where(eq(drafts.caseId, caseId)).run();
+    tx.insert(drafts).values(row).run();
+  });
+  return { draftId: row.id };
 }

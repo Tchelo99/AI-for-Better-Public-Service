@@ -216,6 +216,15 @@ export const fr = {
       title: "Rédaction",
       description: "Premier projet de mise en demeure, construit à partir du brief et de ses seuls articles cités. À relire et valider.",
       cta: "Rédiger une mise en demeure",
+      errors: {
+        no_sources: "Aucun article source dans ce brief : rédaction impossible.",
+        not_configured: "Le service de rédaction n'est pas configuré sur ce serveur.",
+        refused: "La demande de rédaction a été refusée par le modèle.",
+        invalid_output:
+          "Le projet généré citait des sources ou des valeurs absentes du brief. Il a été écarté ; réessayez.",
+        api_error: "Le service de rédaction est indisponible. Réessayez dans un instant.",
+        not_found: "Dossier introuvable.",
+      },
     },
   },
 } as const;

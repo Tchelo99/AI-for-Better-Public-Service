@@ -10,7 +10,7 @@ import {
   type BriefStatus,
 } from "@/lib/brief";
 import type { Db } from "./client";
-import { briefs, cases, consents } from "./schema";
+import { briefs, cases, consents, drafts } from "./schema";
 
 const briefColumns = {
   id: briefs.id,
@@ -168,4 +168,10 @@ export function getCase(
   if (!row) return undefined;
   const { caseId: id, acceptedAt, caseStatus, ...brief } = row;
   return { id, acceptedAt, status: caseStatus, brief: toRecord(brief) };
+}
+
+/** The current draft of a case, if any. Ownership is checked through getCase. */
+export function getDraftForCase(db: Db, professionalId: string, caseId: string) {
+  if (!getCase(db, professionalId, caseId)) return undefined;
+  return db.select().from(drafts).where(eq(drafts.caseId, caseId)).get();
 }

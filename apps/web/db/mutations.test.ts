@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase, runMigrations } from "./client";
-import { BriefActionError, acceptBrief, declineBrief } from "./mutations";
-import { getBrief, getCaseIdForBrief } from "./queries";
+import { BriefActionError, acceptBrief, declineBrief, saveDraft } from "./mutations";
+import { getBrief, getCaseIdForBrief, getDraftForCase } from "./queries";
 import { seed } from "./seed";
 
 const LAWYER = "pro-lawyer-ferhat";
@@ -77,5 +77,36 @@ describe("declineBrief", () => {
     expect(() =>
       declineBrief(db, LAWYER, KARIM, { code: "bored" } as never),
     ).toThrow(BriefActionError);
+  });
+});
+
+describe("saveDraft", () => {
+  const draft = {
+    title: "Mise en demeure",
+    bodyMarkdown: "Texte [1]",
+    citations: [{ marker: "[1]", articleId: "loi-90-11-art-73" }],
+    model: "claude-sonnet-5-5",
+  };
+
+  it("stores one draft per case and replaces it on regeneration", () => {
+    const db = seededDb();
+    const { caseId } = acceptBrief(db, LAWYER, YASMINE);
+    const first = saveDraft(db, LAWYER, caseId, draft);
+    const second = saveDraft(db, LAWYER, caseId, { ...draft, title: "Version 2" });
+    expect(second.draftId).not.toBe(first.draftId);
+    const stored = getDraftForCase(db, LAWYER, caseId);
+    expect(stored?.id).toBe(second.draftId);
+    expect(stored?.title).toBe("Version 2");
+    expect(stored?.citations).toEqual(draft.citations);
+  });
+
+  it("refuses another professional's case and notary cases", () => {
+    const db = seededDb();
+    const { caseId } = acceptBrief(db, LAWYER, YASMINE);
+    expect(() => saveDraft(db, NOTARY, caseId, draft)).toThrow(BriefActionError);
+    expect(getDraftForCase(db, NOTARY, caseId)).toBeUndefined();
+    expect(() => saveDraft(db, NOTARY, "case-rachid-succession", draft)).toThrow(
+      expect.objectContaining({ code: "not_found" }),
+    );
   });
 });
