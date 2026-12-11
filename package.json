@@ -1,0 +1,12 @@
+{
+  "name": "tajma3t",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @tajma3t/web dev",
+    "build": "pnpm --filter @tajma3t/web build",
+    "start": "pnpm --filter @tajma3t/web start",
+    "lint": "pnpm --filter @tajma3t/web lint",
+    "typecheck": "pnpm --filter @tajma3t/web typecheck"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
