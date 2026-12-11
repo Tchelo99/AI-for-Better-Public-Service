@@ -112,3 +112,9 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Changed:** Repo cloned on the team VM, `deploy/.env.deploy` written there only (git-ignored), image built and started with `docker compose`. One site block appended to the shared Caddyfile (backup kept next to it), `caddy validate` passed, then `caddy reload`. Fix found on the VM: Next standalone tracing dropped better-sqlite3's native binary, so the image now ships the full built package.
 - **Verified:** First start seeded the fictional demo data into `tajma3t_data`; public HTTPS returns 200 and the inbox shows Yasmine's brief. Caddy stays healthy; no other container touched.
 - **Leftovers:** No `ANTHROPIC_API_KEY` on the VM yet: drafting shows "not configured" until the key is added to `deploy/.env.deploy` and the container restarted. T15 (full AC walkthrough) skipped per the user's request to move fast.
+
+### 2026-12-12 · Drafting through OpenRouter (DeepSeek flash)
+
+- **Changed:** Team decision: drafting uses `deepseek/deepseek-v4.1-flash` through OpenRouter's Anthropic-compatible endpoint, not a Claude model. Same SDK and code path; set `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_DRAFT_MODEL` in the VM env file only. Server-side refusal fallbacks are turned off when a gateway base URL is set (OpenRouter rejects them); structured output works.
+- **Verified on the live site:** Yasmine's brief accepted, draft generated in 13.7 s, citation validation ok on the first attempt.
+- **Leftovers:** Live demo data now has Yasmine accepted with a draft; reset before the demo with `docker compose --env-file deploy/.env.deploy down && docker volume rm tajma3t_data && docker compose --env-file deploy/.env.deploy up -d`.
