@@ -118,3 +118,9 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Changed:** Team decision: drafting uses `deepseek/deepseek-v4.1-flash` through OpenRouter's Anthropic-compatible endpoint, not a Claude model. Same SDK and code path; set `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_DRAFT_MODEL` in the VM env file only. Server-side refusal fallbacks are turned off when a gateway base URL is set (OpenRouter rejects them); structured output works.
 - **Verified on the live site:** Yasmine's brief accepted, draft generated in 13.7 s, citation validation ok on the first attempt.
 - **Leftovers:** Live demo data now has Yasmine accepted with a draft; reset before the demo with `docker compose --env-file deploy/.env.deploy down && docker volume rm tajma3t_data && docker compose --env-file deploy/.env.deploy up -d`.
+
+### 2026-12-12 · Bientôt modules built with demo data
+
+- **Changed:** Live data reset to the seed. Sidebar modules now work: **Assistant** (`/assistant`, one DeepSeek call over the demo corpus, sourced or silent: answers must cite corpus articles, otherwise a clean refusal; confidence capped at low while articles are unverified), **Playbooks** (`/playbooks`, per profession: questions, brief fields, checklist, templates, articles; fictional, "à valider"), **Pièces** (`/pieces`, received vs missing per brief), **Textes officiels** (`/texts`, corpus browser with search). Home composer sends to the Assistant; quick-action chips link to the modules.
+- **Verified on the live site:** all pages 200; dismissal question answered with the four Law 90-11 citations; an off-topic question (couscous recipe) refused.
+- **Leftovers:** Corpus is the 6 seed articles with placeholder excerpts (à vérifier); real excerpts from joradp.dz needed before any real use.
