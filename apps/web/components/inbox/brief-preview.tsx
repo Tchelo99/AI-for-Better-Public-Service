@@ -40,6 +40,12 @@ export function BriefPreview({
           <ShieldCheck aria-hidden className="size-3.5" />
           {t.inbox.consentGivenAt(formatDateTime(brief.consent.givenAt))}
         </p>
+        {brief.status === "declined" && brief.declineReason ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t.inbox.declinedBecause} {t.inbox.declineReasons[brief.declineReason.code]}
+            {brief.declineReason.note ? ` — ${brief.declineReason.note}` : ""}
+          </p>
+        ) : null}
       </header>
 
       <div className="flex-1 space-y-5 overflow-y-auto p-6 text-sm">

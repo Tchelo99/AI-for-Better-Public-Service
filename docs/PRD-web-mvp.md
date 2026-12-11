@@ -182,7 +182,7 @@ Each task is small and ends verified. Tick the box when done and note anything i
 - [x] T4 Drizzle + SQLite setup, tables, migration, `pnpm db:seed` with fictional data (FR-29 to FR-31).
 - [x] T5 Demo account switcher (cookie) + home page (FR-3).
 - [x] T6 Inbox list, filters, preview panel (FR-5 to FR-7, FR-10).
-- [ ] T7 Accept / decline actions, case creation, redirect (FR-8, FR-9).
+- [x] T7 Accept / decline actions, case creation, redirect (FR-8, FR-9).
 - [ ] T8 Case page header + tabs: Brief, Documents, Articles cités (FR-11 to FR-16).
 - [ ] T9 Notary Pièces tab (FR-17).
 - [ ] T10 Draft generation server action with Claude, structured output, guardrails, logging, tests for validation (FR-24 to FR-28).

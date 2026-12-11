@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BriefCard } from "@/components/inbox/brief-card";
 import { BriefPreview } from "@/components/inbox/brief-preview";
-import { Button } from "@/components/ui/button";
+import { BriefActions } from "@/components/inbox/brief-actions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BriefStatusSchema, type BriefStatus } from "@/lib/brief";
 import { t } from "@/lib/i18n";
@@ -94,10 +94,7 @@ async function Inbox({
             caseHref={caseId ? `/cases/${caseId}` : undefined}
             actions={
               selected.status === "new" ? (
-                <>
-                  <Button variant="outline">{t.inbox.decline}</Button>
-                  <Button>{t.inbox.accept}</Button>
-                </>
+                <BriefActions key={selected.id} briefId={selected.id} />
               ) : undefined
             }
           />

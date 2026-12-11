@@ -106,6 +106,27 @@ export const fr = {
     },
     accept: "Accepter",
     decline: "Refuser",
+    pending: "En cours…",
+    declinedBecause: "Motif du refus :",
+    declineReasons: {
+      out_of_scope: "Hors spécialité",
+      unavailable: "Indisponible",
+      other: "Autre",
+    },
+    declineDialog: {
+      title: "Refuser la demande",
+      description: "La demande quittera vos nouvelles demandes. Le motif reste visible dans « Refusées ».",
+      reasonLabel: "Motif du refus",
+      noteOptional: "Précision (facultatif)",
+      noteRequired: "Précisez le motif",
+      cancel: "Annuler",
+      confirm: "Refuser la demande",
+    },
+    errors: {
+      not_found: "Demande introuvable.",
+      not_new: "Cette demande a déjà été traitée.",
+      invalid_reason: "Indiquez un motif de refus.",
+    },
   },
 } as const;
 
