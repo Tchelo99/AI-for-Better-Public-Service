@@ -21,3 +21,10 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Decisions:** Wordmark is text only (our own; nothing from Mike). Math font sits last in every font stack so it only serves `𝟯`. Shell values (count 0, no recent cases, lawyer account) are static until T4/T5.
 - **Verified:** typecheck, lint, build pass; browser preview shows the floating sidebar, "bientôt" items, user card, no console errors; `document.fonts` confirms Noto Sans Math loaded for the `𝟯`.
 - **Leftovers:** Demo switcher behaviour on the user card is T5. `/inbox` and `/cases` links 404 until T6/T8 (a `/cases` list page is not in the PRD layout: decide in T8 or T13).
+
+### 2026-12-11 · T3 Zod schemas + Vitest
+
+- **Changed:** `apps/web/lib/brief.ts`: Zod 4 schemas for section 7 (`Citation`, `Party`, `TimelineEvent`, `DocumentRef`, `LawyerBrief`, `NotaryBrief`, `Brief` discriminated union on `kind`, `Professional`, `BriefRecord`, `Case`, `Draft`) plus `DraftOutput` (model output, FR-26) and `DraftCitation`. `lib/brief.test.ts` (27 tests). `vitest.config.mts` with the `@` alias. `test` script in the app and at the root. `lib/demo-accounts.ts` now reuses `Profession` from `brief.ts`.
+- **Decisions:** Rules enforced in the schema, not only the UI: citation `url` must be on an official host (`joradp.dz`, `*.gov.dz`, `mjustice.dz`; list in `OFFICIAL_SOURCE_HOSTS`); every citation needs `textDate` (ISO date), `confidence` (high/medium/low) and `verified`; `BriefRecord.consent` is required; `Professional.fictional` must be `true`; a `declined` record needs a `declineReason` (`out_of_scope` / `unavailable` / `other` + note, matching FR-8); cited article ids are unique per brief; draft markers look like `[n]`. `deedType` is an enum (`apartment_sale`, `inheritance`) so every notary brief has a checklist (FR-31). Dates are ISO strings (date or datetime with offset) so they survive JSON in SQLite.
+- **Verified:** `pnpm test` (27 passed), typecheck, lint, build pass.
+- **Leftovers:** "Every draft citation maps to a brief article" is checked in T10 (needs the brief). Test fixtures use placeholder articles (`Loi n° 00-00`, `verified: false`), not real law.

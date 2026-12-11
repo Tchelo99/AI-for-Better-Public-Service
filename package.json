@@ -6,7 +6,8 @@
     "build": "pnpm --filter @tajma3t/web build",
     "start": "pnpm --filter @tajma3t/web start",
     "lint": "pnpm --filter @tajma3t/web lint",
-    "typecheck": "pnpm --filter @tajma3t/web typecheck"
+    "typecheck": "pnpm --filter @tajma3t/web typecheck",
+    "test": "pnpm --filter @tajma3t/web test"
   },
   "packageManager": "pnpm@12.29.0"
 }

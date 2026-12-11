@@ -2,7 +2,9 @@
  * Demo accounts. FICTIONAL people only: never use real names or details.
  * The cookie-based switcher (T5) picks one of these; the DB seed (T4) uses the same ids.
  */
-export type Profession = "lawyer" | "notary";
+import type { Profession } from "@/lib/brief";
+
+export type { Profession };
 
 export interface DemoAccount {
   id: string;
