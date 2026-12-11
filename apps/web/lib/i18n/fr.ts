@@ -29,6 +29,36 @@ export const fr = {
       lawyer: "Avocat",
       notary: "Notaire",
     },
+    switcherLabel: "Changer de compte de démonstration",
+    switcherTitle: "Compte de démonstration",
+    demoNote: "Profils fictifs, pour la démonstration.",
+  },
+  deedTypes: {
+    apartment_sale: "Vente d'appartement",
+    inheritance: "Succession",
+  },
+  home: {
+    greeting: (lastName: string) => `Bonjour, Maître ${lastName}`,
+    newBriefs: (n: number) =>
+      n === 0
+        ? "Aucune nouvelle demande"
+        : n === 1
+          ? "1 nouvelle demande"
+          : `${n} nouvelles demandes`,
+    see: "voir",
+    composerPlaceholder: "Posez une question juridique…",
+    composerSoon: "Assistant juridique sourcé : bientôt disponible.",
+    addDocuments: "Documents",
+    playbooks: "Playbooks",
+    send: "Envoyer",
+    chips: {
+      seeInbox: "Voir les demandes",
+      draftNotice: "Rédiger une mise en demeure",
+      summarizeCase: "Résumer le dossier",
+      checkPieces: "Vérifier les pièces",
+      findArticle: "Trouver un article",
+    },
+    soon: "bientôt",
   },
 } as const;
 

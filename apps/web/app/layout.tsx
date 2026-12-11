@@ -7,6 +7,7 @@ import {
   Source_Serif_4,
 } from "next/font/google";
 import "./globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_NAME } from "@/lib/app";
 import { t } from "@/lib/i18n";
 
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="ltr"
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${plexArabic.variable} ${notoMath.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }
