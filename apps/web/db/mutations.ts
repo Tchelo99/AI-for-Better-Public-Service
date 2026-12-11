@@ -13,7 +13,8 @@ import {
   type DraftCitation,
 } from "@/lib/brief";
 import type { Db } from "./client";
-import { getBrief, getCase, getCaseIdForBrief } from "./queries";
+import { keepUsedCitations } from "@/lib/drafting/markdown";
+import { getBrief, getCase, getCaseIdForBrief, getDraftForCase } from "./queries";
 import { briefs, cases, drafts } from "./schema";
 
 export class BriefActionError extends Error {
@@ -125,4 +126,35 @@ export function saveDraft(
     tx.insert(drafts).values(row).run();
   });
   return { draftId: row.id };
+}
+
+/**
+ * Saves the lawyer's edits (FR-21 autosave). Citations are recomputed from the
+ * body: a chip the lawyer deleted drops its article; nothing new can be added.
+ * Fails with not_found if the draft was replaced meanwhile (regeneration).
+ */
+export function updateDraft(
+  db: Db,
+  professionalId: string,
+  caseId: string,
+  draftId: string,
+  edit: { title: string; bodyMarkdown: string },
+  now: Date = new Date(),
+): { updatedAt: string } {
+  const current = getDraftForCase(db, professionalId, caseId);
+  if (!current || current.id !== draftId) {
+    throw new BriefActionError("not_found", `Draft ${draftId} not found`);
+  }
+  const title = edit.title.trim() || current.title;
+  const updatedAt = now.toISOString();
+  db.update(drafts)
+    .set({
+      title,
+      bodyMarkdown: edit.bodyMarkdown,
+      citations: keepUsedCitations(edit.bodyMarkdown, current.citations),
+      updatedAt,
+    })
+    .where(eq(drafts.id, draftId))
+    .run();
+  return { updatedAt };
 }

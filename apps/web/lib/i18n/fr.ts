@@ -225,6 +225,53 @@ export const fr = {
         api_error: "Le service de rédaction est indisponible. Réessayez dans un instant.",
         not_found: "Dossier introuvable.",
       },
+      heading: "Mise en demeure",
+      back: "Retour au dossier",
+      banner: "Projet généré par IA à partir du brief. À relire et valider par l'avocat.",
+      placeholderHint: "Les valeurs absentes du brief apparaissent comme [à compléter].",
+      emptyTitle: "Aucun projet pour ce dossier",
+      noSourcesTitle: "Rédaction impossible",
+      generating: "Rédaction en cours à partir du brief et de ses articles cités…",
+      generatingHint: "Moins de 30 secondes en général.",
+      meta: (created: string, updated: string) =>
+        created === updated ? `Généré le ${created}` : `Généré le ${created} · modifié le ${updated}`,
+      titleLabel: "Titre du projet",
+      editorLabel: "Texte de la mise en demeure",
+      toolbar: {
+        label: "Mise en forme",
+        bold: "Gras",
+        italic: "Italique",
+        heading: "Titre de section",
+        bulletList: "Liste à puces",
+        orderedList: "Liste numérotée",
+      },
+      regenerate: "Régénérer",
+      regenerateDialog: {
+        title: "Régénérer le projet ?",
+        description:
+          "Le projet actuel et vos modifications seront remplacés par un nouveau projet construit à partir du brief.",
+        confirm: "Régénérer",
+        cancel: "Annuler",
+      },
+      save: {
+        saving: "Enregistrement…",
+        saved: (time: string) => `Enregistré · ${time}`,
+        error: "Échec de l'enregistrement. Nouvel essai à la prochaine modification.",
+        stale: "Ce projet a été remplacé entre-temps. Rechargez la page.",
+      },
+      confidence: {
+        hint: "Niveau le plus faible parmi les articles cités dans le projet.",
+      },
+      sources: {
+        title: "Sources du projet",
+        empty: "Aucune citation dans le projet.",
+        open: (marker: string) => `Voir l'article cité ${marker}`,
+      },
+      panel: {
+        title: (marker: string) => `Article cité ${marker}`,
+        close: "Fermer le panneau",
+        missing: "Article introuvable dans le brief.",
+      },
     },
   },
 } as const;

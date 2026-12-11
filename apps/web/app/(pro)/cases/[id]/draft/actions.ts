@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { BriefActionError, saveDraft } from "@/db/mutations";
+import { BriefActionError, saveDraft, updateDraft } from "@/db/mutations";
 import { getCase } from "@/db/queries";
 import { draftMiseEnDemeure } from "@/lib/draft";
 import type { DraftErrorCode } from "@/lib/drafting/generate";
@@ -44,6 +44,34 @@ export async function generateDraftAction(caseId: string): Promise<GenerateDraft
     });
     revalidatePath(`/cases/${id.data}`, "layout");
     return { draftId };
+  } catch (e) {
+    if (e instanceof BriefActionError) return { error: "not_found" };
+    throw e;
+  }
+}
+
+export type UpdateDraftState = { updatedAt: string; error?: undefined } | { error: "not_found" | "invalid" };
+
+const EditSchema = z.object({
+  caseId: z.string().min(1),
+  draftId: z.string().min(1),
+  title: z.string().max(300),
+  bodyMarkdown: z.string().max(50_000),
+});
+
+/** FR-21: debounced autosave from the editor. */
+export async function updateDraftAction(input: {
+  caseId: string;
+  draftId: string;
+  title: string;
+  bodyMarkdown: string;
+}): Promise<UpdateDraftState> {
+  const account = await getCurrentAccount();
+  const edit = EditSchema.safeParse(input);
+  if (!edit.success) return { error: "invalid" };
+  const { caseId, draftId, title, bodyMarkdown } = edit.data;
+  try {
+    return updateDraft(db, account.id, caseId, draftId, { title, bodyMarkdown });
   } catch (e) {
     if (e instanceof BriefActionError) return { error: "not_found" };
     throw e;

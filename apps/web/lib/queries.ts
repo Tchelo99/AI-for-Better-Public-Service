@@ -35,3 +35,6 @@ export const listCases = (professionalId: string) => q.listCases(db, professiona
 
 export const getCase = (professionalId: string, caseId: string) =>
   q.getCase(db, professionalId, caseId);
+
+export const getDraftForCase = (professionalId: string, caseId: string) =>
+  q.getDraftForCase(db, professionalId, caseId);

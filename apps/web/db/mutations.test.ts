@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase, runMigrations } from "./client";
-import { BriefActionError, acceptBrief, declineBrief, saveDraft } from "./mutations";
+import { BriefActionError, acceptBrief, declineBrief, saveDraft, updateDraft } from "./mutations";
 import { getBrief, getCaseIdForBrief, getDraftForCase } from "./queries";
 import { seed } from "./seed";
 
@@ -108,5 +108,41 @@ describe("saveDraft", () => {
     expect(() => saveDraft(db, NOTARY, "case-rachid-succession", draft)).toThrow(
       expect.objectContaining({ code: "not_found" }),
     );
+  });
+});
+
+describe("updateDraft", () => {
+  const draft = {
+    title: "Mise en demeure",
+    bodyMarkdown: "Selon [1] et [2].",
+    citations: [
+      { marker: "[1]", articleId: "loi-90-11-art-73" },
+      { marker: "[2]", articleId: "loi-90-11-art-73-2" },
+    ],
+    model: "claude-sonnet-5-5",
+  };
+
+  it("saves edits and drops citations whose chip was deleted", () => {
+    const db = seededDb();
+    const { caseId } = acceptBrief(db, LAWYER, YASMINE);
+    const { draftId } = saveDraft(db, LAWYER, caseId, draft);
+    const at = new Date("2026-12-11T10:00:00Z");
+    updateDraft(db, LAWYER, caseId, draftId, { title: "  ", bodyMarkdown: "Selon [2] et [9]." }, at);
+    const stored = getDraftForCase(db, LAWYER, caseId);
+    expect(stored?.bodyMarkdown).toBe("Selon [2] et [9].");
+    expect(stored?.title).toBe("Mise en demeure");
+    expect(stored?.citations).toEqual([draft.citations[1]]);
+    expect(stored?.updatedAt).toBe(at.toISOString());
+  });
+
+  it("refuses a replaced draft and another professional", () => {
+    const db = seededDb();
+    const { caseId } = acceptBrief(db, LAWYER, YASMINE);
+    const old = saveDraft(db, LAWYER, caseId, draft);
+    saveDraft(db, LAWYER, caseId, draft);
+    const edit = { title: "x", bodyMarkdown: "y" };
+    expect(() => updateDraft(db, LAWYER, caseId, old.draftId, edit)).toThrow(BriefActionError);
+    const current = getDraftForCase(db, LAWYER, caseId)!;
+    expect(() => updateDraft(db, NOTARY, caseId, current.id, edit)).toThrow(BriefActionError);
   });
 });
