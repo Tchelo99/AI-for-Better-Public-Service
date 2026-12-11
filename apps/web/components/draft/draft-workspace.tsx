@@ -222,7 +222,7 @@ function Editor({
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_22rem] print:block">
         <div className="relative flex flex-col gap-3 print:block">
-          <article className="draft-letter rounded-2xl border bg-background shadow-sm print:rounded-none print:border-0 print:shadow-none">
+          <article className="draft-letter rounded-2xl border bg-background shadow-sm transition-shadow has-[.ProseMirror-focused]:border-brand/40 has-[.ProseMirror-focused]:ring-2 has-[.ProseMirror-focused]:ring-brand/15 print:rounded-none print:border-0 print:shadow-none print:ring-0">
             <h1 className="hidden print:block">{title}</h1>
             <label htmlFor="draft-title" className="sr-only">
               {d.titleLabel}

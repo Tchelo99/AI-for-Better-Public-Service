@@ -75,10 +75,10 @@ function Composer() {
               className="w-full resize-none bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
             />
             <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1">
+              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap">
                 <Paperclip aria-hidden className="size-3.5" /> + {t.home.addDocuments}
               </span>
-              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1">
+              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap">
                 <BookOpen aria-hidden className="size-3.5" /> {t.home.playbooks}
               </span>
               <span
@@ -113,14 +113,19 @@ function Chips() {
         {t.home.chips.seeInbox}
       </Link>
       {soon.map((label) => (
-        <span
-          key={label}
-          aria-disabled="true"
-          className="rounded-full border bg-background px-3.5 py-1.5 text-sm text-muted-foreground/70"
-        >
-          {label}
-          <span className="sr-only"> ({t.home.soon})</span>
-        </span>
+        <Tooltip key={label}>
+          <TooltipTrigger asChild>
+            <span
+              aria-disabled="true"
+              tabIndex={0}
+              className="cursor-not-allowed rounded-full border bg-background px-3.5 py-1.5 text-sm text-muted-foreground/70"
+            >
+              {label}
+              <span className="sr-only"> ({t.home.soon})</span>
+            </span>
+          </TooltipTrigger>
+          <TooltipContent>{t.home.chipSoon}</TooltipContent>
+        </Tooltip>
       ))}
     </div>
   );

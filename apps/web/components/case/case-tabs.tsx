@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import type { Brief, DocumentRef, LawyerBrief, NotaryBrief } from "@/lib/brief";
 import { checklistStatus, getChecklist } from "@/lib/checklists";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { CitationCard } from "./citation-card";
@@ -195,14 +195,34 @@ export function ArticlesTab({ articles }: { articles: Brief["citedArticles"] }) 
 }
 
 /** Rédaction tab (lawyer): entry point to the draft page (T11). */
-export function DraftTab({ caseId }: { caseId: string }) {
+export function DraftTab({
+  caseId,
+  hasSources,
+  draftUpdatedAt,
+}: {
+  caseId: string;
+  hasSources: boolean;
+  draftUpdatedAt?: string;
+}) {
+  const d = t.cases.draft;
+  // Sourced or silent (FR-27): no cited article, no drafting button.
+  if (!hasSources) {
+    return (
+      <Section title={d.title}>
+        <p className="flex items-start gap-2 text-sm leading-relaxed text-amber-900">
+          <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+          {d.errors.no_sources}
+        </p>
+      </Section>
+    );
+  }
   return (
-    <Section title={t.cases.draft.title}>
+    <Section title={d.title}>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        {t.cases.draft.description}
+        {draftUpdatedAt ? d.existing(formatDateTime(draftUpdatedAt)) : d.description}
       </p>
       <Button asChild className="mt-4">
-        <Link href={`/cases/${caseId}/draft`}>{t.cases.draft.cta}</Link>
+        <Link href={`/cases/${caseId}/draft`}>{draftUpdatedAt ? d.open : d.cta}</Link>
       </Button>
     </Section>
   );

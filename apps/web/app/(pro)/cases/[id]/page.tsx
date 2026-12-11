@@ -15,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { checklistStatus } from "@/lib/checklists";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import { briefTypeLabel, getCase } from "@/lib/queries";
+import { briefTypeLabel, getCase, getDraftForCase } from "@/lib/queries";
 import { getCurrentAccount } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -121,7 +121,13 @@ async function Case({
           {tab === "documents" ? <DocumentsTab brief={content} /> : null}
           {tab === "articles" ? <ArticlesTab articles={content.citedArticles} /> : null}
           {tab === "pieces" && content.kind === "notary" ? <PiecesTab brief={content} /> : null}
-          {tab === "draft" ? <DraftTab caseId={found.id} /> : null}
+          {tab === "draft" && content.kind === "lawyer" ? (
+            <DraftTab
+              caseId={found.id}
+              hasSources={content.citedArticles.length > 0}
+              draftUpdatedAt={getDraftForCase(account.id, found.id)?.updatedAt}
+            />
+          ) : null}
         </section>
       </div>
     </div>

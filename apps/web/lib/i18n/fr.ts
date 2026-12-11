@@ -6,6 +6,18 @@ export const fr = {
   app: {
     description: "Information juridique sourcée pour avocats et notaires.",
     disclaimer: "Information juridique sourcée, pas un conseil juridique.",
+    skipToContent: "Aller au contenu",
+    notFound: {
+      title: "Page introuvable",
+      text: "Cette page n'existe pas ou n'est plus disponible.",
+      home: "Retour à l'accueil",
+    },
+    error: {
+      title: "Une erreur est survenue",
+      text: "La page n'a pas pu s'afficher. Vos modifications enregistrées sont conservées.",
+      retry: "Réessayer",
+      home: "Retour à l'accueil",
+    },
   },
   nav: {
     label: "Navigation principale",
@@ -59,6 +71,7 @@ export const fr = {
     see: "voir",
     composerPlaceholder: "Posez une question juridique…",
     composerSoon: "Assistant juridique sourcé : bientôt disponible.",
+    chipSoon: "Bientôt disponible. Pour l'instant : ouvrez un dossier depuis les demandes.",
     addDocuments: "Documents",
     playbooks: "Playbooks",
     send: "Envoyer",
@@ -216,6 +229,8 @@ export const fr = {
       title: "Rédaction",
       description: "Premier projet de mise en demeure, construit à partir du brief et de ses seuls articles cités. À relire et valider.",
       cta: "Rédiger une mise en demeure",
+      open: "Ouvrir le projet",
+      existing: (updated: string) => `Un projet existe, modifié le ${updated}.`,
       errors: {
         no_sources: "Aucun article source dans ce brief : rédaction impossible.",
         not_configured: "Le service de rédaction n'est pas configuré sur ce serveur.",
