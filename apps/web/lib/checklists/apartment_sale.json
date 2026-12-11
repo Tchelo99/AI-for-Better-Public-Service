@@ -1,0 +1,15 @@
+{
+  "deedType": "apartment_sale",
+  "title": "Vente d'un appartement",
+  "validatedByNotary": false,
+  "validationNote": "Liste indicative, à valider par un notaire.",
+  "items": [
+    { "id": "seller_id", "label": "Pièce d'identité du vendeur" },
+    { "id": "buyer_id", "label": "Pièce d'identité de l'acquéreur" },
+    { "id": "title_deed", "label": "Titre de propriété du vendeur (acte publié)" },
+    { "id": "negative_mortgage_certificate", "label": "Certificat négatif d'hypothèque" },
+    { "id": "property_tax_certificate", "label": "Attestation de paiement de la taxe foncière" },
+    { "id": "co_ownership_rules", "label": "Règlement de copropriété et état descriptif de division" },
+    { "id": "civil_status_records", "label": "Extraits d'actes de naissance des parties" }
+  ]
+}

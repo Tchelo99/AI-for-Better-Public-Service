@@ -1,0 +1,14 @@
+{
+  "deedType": "inheritance",
+  "title": "Succession (bien immobilier)",
+  "validatedByNotary": false,
+  "validationNote": "Liste indicative, à valider par un notaire.",
+  "items": [
+    { "id": "death_certificate", "label": "Acte de décès du défunt" },
+    { "id": "heirs_ids", "label": "Pièces d'identité de chaque héritier" },
+    { "id": "family_records", "label": "Fiche familiale d'état civil du défunt" },
+    { "id": "heirs_birth_certificates", "label": "Extraits d'actes de naissance des héritiers" },
+    { "id": "title_deed", "label": "Titre de propriété du bien (acte publié)" },
+    { "id": "property_tax_certificate", "label": "Attestation de paiement de la taxe foncière" }
+  ]
+}

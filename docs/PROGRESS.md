@@ -4,7 +4,8 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 
 ## Blocked
 
-(none)
+- **Law references not verified (FR-30, PRD open question 2).** Seed articles (Loi n° 90-11 art. 73, 73-2, 73-3, 73-4; Code civil art. 324 bis 1; Code de la famille art. 126) are marked `verified: false` with placeholder excerpts and a generic joradp.dz link. Needs the Corpus workstream to confirm article numbers, copy exact excerpts, set the precise Journal officiel link and date, then flip `verified`. Does not block the build: the UI shows "à vérifier" (T8).
+- **Notary checklists not validated (FR-31, open question 3).** `lib/checklists/*.json` are indicative, marked "à valider par un notaire".
 
 ## Log
 
@@ -28,3 +29,10 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 - **Decisions:** Rules enforced in the schema, not only the UI: citation `url` must be on an official host (`joradp.dz`, `*.gov.dz`, `mjustice.dz`; list in `OFFICIAL_SOURCE_HOSTS`); every citation needs `textDate` (ISO date), `confidence` (high/medium/low) and `verified`; `BriefRecord.consent` is required; `Professional.fictional` must be `true`; a `declined` record needs a `declineReason` (`out_of_scope` / `unavailable` / `other` + note, matching FR-8); cited article ids are unique per brief; draft markers look like `[n]`. `deedType` is an enum (`apartment_sale`, `inheritance`) so every notary brief has a checklist (FR-31). Dates are ISO strings (date or datetime with offset) so they survive JSON in SQLite.
 - **Verified:** `pnpm test` (27 passed), typecheck, lint, build pass.
 - **Leftovers:** "Every draft citation maps to a brief article" is checked in T10 (needs the brief). Test fixtures use placeholder articles (`Loi n° 00-00`, `verified: false`), not real law.
+
+### 2026-12-11 · T4 Drizzle + SQLite, migration, seed
+
+- **Changed:** `db/schema.ts` (tables `professionals`, `briefs` with JSON `content`, `consents` one row per brief, `cases` unique per brief, `drafts`), `db/client.ts` (better-sqlite3 factory, WAL, foreign keys, `runMigrations`), `lib/db.ts` (server-only singleton), `drizzle.config.ts`, migration `db/migrations/0000_init.sql`, `db/migrate.ts`, `db/seed-data.ts` + `db/seed.ts`, `db/seed.test.ts` (7 tests). `lib/checklists/{apartment_sale,inheritance}.json` + `index.ts` (Zod-validated, `getChecklist`). Scripts `db:generate`, `db:migrate`, `db:seed` (app and root). Deps: drizzle-orm 0.45, better-sqlite3 13, drizzle-kit, tsx, server-only; `pnpm-workspace.yaml` allows builds for better-sqlite3 and esbuild.
+- **Decisions:** Consent lives in its own `consents` table so list queries can inner-join it (FR-10 in the query). `briefs.kind` is denormalised from `content.kind` for filtering. DB file `DATABASE_PATH`, default `./data/tajma3t.db` (git-ignored). `db:seed` migrates first, validates every record with Zod and checks notary document ids against the deed-type checklist, then replaces all rows (idempotent). Notary briefs reference checklist item ids (`documentsInHand[].type`, `documentsMissing[]`). Seed: Yasmine (new) and Karim (new) for Maître Ferhat, Nadia apartment (new, 2 missing) and Rachid inheritance (accepted, case `case-rachid-succession`) for Maître Bouzid. Karim's brief has no cited article on purpose, to show the sourced-or-silent refusal (AC-5). All people and companies fictional; professionals `verified: false`.
+- **Verified:** `pnpm db:seed` twice (2 pros, 4 briefs, 1 case; lawyer has 2 new briefs), test (34 passed), typecheck, lint, build.
+- **Leftovers:** See Blocked (articles, checklists). `lib/db.ts` gets its first page use in T5/T6.

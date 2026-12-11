@@ -7,7 +7,10 @@
     "start": "pnpm --filter @tajma3t/web start",
     "lint": "pnpm --filter @tajma3t/web lint",
     "typecheck": "pnpm --filter @tajma3t/web typecheck",
-    "test": "pnpm --filter @tajma3t/web test"
+    "test": "pnpm --filter @tajma3t/web test",
+    "db:generate": "pnpm --filter @tajma3t/web db:generate",
+    "db:migrate": "pnpm --filter @tajma3t/web db:migrate",
+    "db:seed": "pnpm --filter @tajma3t/web db:seed"
   },
   "packageManager": "pnpm@12.29.0"
 }
