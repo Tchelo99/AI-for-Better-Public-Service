@@ -53,9 +53,11 @@ export async function generateDraft(options: {
   /** ISO date used to date the letter. */
   today: string;
   model?: string;
+  /** Server-side refusal fallback; off for gateways that reject it (e.g. OpenRouter). */
+  serverFallbacks?: boolean;
   log?: Logger;
 }): Promise<DraftResult> {
-  const { brief, caseId, today, model = DRAFT_MODEL, log = console.info } = options;
+  const { brief, caseId, today, model = DRAFT_MODEL, serverFallbacks = true, log = console.info } = options;
 
   // FR-27, sourced or silent: no article, no call.
   if (brief.citedArticles.length === 0) {
@@ -82,7 +84,7 @@ export async function generateDraft(options: {
     const retryNote = attempt > 1 ? describeIssues(lastIssues) : undefined;
     let response: Awaited<ReturnType<typeof callModel>>;
     try {
-      response = await callModel(client, model, buildDraftUserMessage(brief, today, retryNote));
+      response = await callModel(client, model, buildDraftUserMessage(brief, today, retryNote), serverFallbacks);
     } catch (e) {
       const duration = Date.now() - started;
       const code = errorCode(e);
@@ -121,13 +123,14 @@ export async function generateDraft(options: {
   return { ok: false, code: "invalid_output", issues: lastIssues };
 }
 
-function callModel(client: DraftClient, model: string, userMessage: string) {
+function callModel(client: DraftClient, model: string, userMessage: string, serverFallbacks: boolean) {
   return client.beta.messages.parse({
     model,
     max_tokens: 16000,
     // Refusal fallback chosen by the API per refusal category.
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...(serverFallbacks
+      ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
+      : {}),
     output_config: { effort: "medium", format: betaZodOutputFormat(ModelDraftSchema) },
     system: DRAFT_SYSTEM_PROMPT,
     messages: [{ role: "user", content: userMessage }],
