@@ -177,7 +177,7 @@ How we deploy:
 Each task is small and ends verified. Tick the box when done and note anything important in `docs/PROGRESS.md`.
 
 - [x] T1 Scaffold `apps/web`: Next.js (App Router, TS), Tailwind, shadcn/ui init, lucide-react, pnpm workspace at repo root, `.gitignore` incl. `.env*.local` and `*.db`.
-- [ ] T2 Design tokens + fonts (accent `#0F5C45`, serif headings, sans body), app shell with floating sidebar (FR-1), user card (FR-2), French string dictionary (FR-4).
+- [x] T2 Design tokens + fonts (accent `#0F5C45`, serif headings, sans body), app shell with floating sidebar (FR-1), user card (FR-2), French string dictionary (FR-4).
 - [ ] T3 Zod schemas (section 7) + Vitest unit tests.
 - [ ] T4 Drizzle + SQLite setup, tables, migration, `pnpm db:seed` with fictional data (FR-29 to FR-31).
 - [ ] T5 Demo account switcher (cookie) + home page (FR-3).
