@@ -191,7 +191,7 @@ Each task is small and ends verified. Tick the box when done and note anything i
 - [x] T13 Polish: empty states, loading skeletons, keyboard focus, "bientôt" items.
 - [x] T14 Container: multi-stage Dockerfile (standalone, non-root), `docker-compose.yml` per section 9b (external Caddy network, named volume, env file, no public port), seed-on-empty entrypoint, `deploy/Caddyfile.snippet`, `deploy/README.md`, `deploy/.env.deploy.example`; `deploy/.env.deploy` git-ignored. Verify locally with `docker compose up`.
 - [ ] T15 Walk through AC-1 to AC-8 locally and fix gaps.
-- [ ] T16 Deploy to the VM (ask the team first): copy/build, `docker compose up -d`, add the Caddy site block, `caddy validate` then reload, smoke-test the HTTPS URL, check AC-9.
+- [x] T16 Deploy to the VM (ask the team first): copy/build, `docker compose up -d`, add the Caddy site block, `caddy validate` then reload, smoke-test the HTTPS URL, check AC-9.
 
 ## 12. Open questions
 

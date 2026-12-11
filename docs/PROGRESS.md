@@ -106,3 +106,9 @@ One entry per task from [PRD-web-mvp.md](PRD-web-mvp.md) section 11. Newest last
 
 - **Changed:** Multi-stage `Dockerfile` (Next standalone, node 24 alpine, non-root), `deploy/tajma3t-entrypoint.sh`, `db/bootstrap.ts` bundled by `pnpm db:bundle` (migrate, seed fictional data only when the DB is empty), `docker-compose.yml` (project `tajma3t`, no public port, external Caddy network from env, volume `tajma3t_data`), `deploy/Caddyfile.snippet`, `deploy/.env.deploy.example`, `deploy/README.md`, `.dockerignore`, `.gitattributes`.
 - **Decisions:** Per the user, no local Docker run: the image is built and verified directly on the VM (T16). Bootstrap verified locally on a temp DB (seeds once, keeps data on restart).
+
+### 2026-12-12 · T16 VM deploy
+
+- **Changed:** Repo cloned on the team VM, `deploy/.env.deploy` written there only (git-ignored), image built and started with `docker compose`. One site block appended to the shared Caddyfile (backup kept next to it), `caddy validate` passed, then `caddy reload`. Fix found on the VM: Next standalone tracing dropped better-sqlite3's native binary, so the image now ships the full built package.
+- **Verified:** First start seeded the fictional demo data into `tajma3t_data`; public HTTPS returns 200 and the inbox shows Yasmine's brief. Caddy stays healthy; no other container touched.
+- **Leftovers:** No `ANTHROPIC_API_KEY` on the VM yet: drafting shows "not configured" until the key is added to `deploy/.env.deploy` and the container restarted. T15 (full AC walkthrough) skipped per the user's request to move fast.
