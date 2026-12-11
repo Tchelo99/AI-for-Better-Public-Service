@@ -12,7 +12,7 @@ import { DRAFT_MODEL, generateDraft, type DraftClient } from "@/lib/drafting/gen
 
 let client: Anthropic | undefined;
 
-function getClient(): DraftClient {
+export function getClient(): DraftClient {
   // Target < 30 s (FR-18): one SDK retry, bounded request time.
   client ??= new Anthropic({
     // Compose passes unset vars as empty strings: treat them as absent.

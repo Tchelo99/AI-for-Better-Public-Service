@@ -2,11 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, ArrowUp, BookOpen, Inbox, Paperclip } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { t } from "@/lib/i18n";
 import { countNewBriefs } from "@/lib/queries";
 import { getCurrentAccount } from "@/lib/session";
@@ -56,53 +51,47 @@ function GreetingSkeleton() {
   );
 }
 
-/** Composer placeholder: research assistant is out of the MVP (tooltip "bientôt"). */
+/** Composer: sends the question to the Assistant page. */
 function Composer() {
   return (
     <div className="flex flex-col gap-2">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <div
-            aria-disabled="true"
-            tabIndex={0}
-            className="rounded-2xl border bg-background p-3 shadow-sm"
+      <form action="/assistant" className="rounded-2xl border bg-background p-3 shadow-sm focus-within:border-brand/40">
+        <textarea
+          name="q"
+          rows={2}
+          required
+          minLength={3}
+          placeholder={t.home.composerPlaceholder}
+          aria-label={t.home.composerPlaceholder}
+          className="w-full resize-none bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground"
+        />
+        <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+          <Link href="/pieces" className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap hover:border-brand/40">
+            <Paperclip aria-hidden className="size-3.5" /> + {t.home.addDocuments}
+          </Link>
+          <Link href="/playbooks" className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap hover:border-brand/40">
+            <BookOpen aria-hidden className="size-3.5" /> {t.home.playbooks}
+          </Link>
+          <button
+            type="submit"
+            aria-label={t.home.send}
+            className="ml-auto flex size-8 items-center justify-center rounded-full bg-brand text-white hover:bg-brand/90"
           >
-            <textarea
-              disabled
-              rows={2}
-              placeholder={t.home.composerPlaceholder}
-              aria-label={t.home.composerPlaceholder}
-              className="w-full resize-none bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
-            />
-            <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap">
-                <Paperclip aria-hidden className="size-3.5" /> + {t.home.addDocuments}
-              </span>
-              <span className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 whitespace-nowrap">
-                <BookOpen aria-hidden className="size-3.5" /> {t.home.playbooks}
-              </span>
-              <span
-                aria-label={t.home.send}
-                className="ml-auto flex size-8 items-center justify-center rounded-full bg-muted"
-              >
-                <ArrowUp aria-hidden className="size-4" />
-              </span>
-            </div>
-          </div>
-        </TooltipTrigger>
-        <TooltipContent>{t.home.composerSoon}</TooltipContent>
-      </Tooltip>
+            <ArrowUp aria-hidden className="size-4" />
+          </button>
+        </div>
+      </form>
       <p className="text-center text-xs text-muted-foreground">{t.app.disclaimer}</p>
     </div>
   );
 }
 
 function Chips() {
-  const soon = [
-    t.home.chips.draftNotice,
-    t.home.chips.summarizeCase,
-    t.home.chips.checkPieces,
-    t.home.chips.findArticle,
+  const chips = [
+    { label: t.home.chips.draftNotice, href: "/cases" },
+    { label: t.home.chips.summarizeCase, href: "/cases" },
+    { label: t.home.chips.checkPieces, href: "/pieces" },
+    { label: t.home.chips.findArticle, href: "/texts" },
   ];
   return (
     <div className="flex flex-wrap justify-center gap-2">
@@ -112,20 +101,14 @@ function Chips() {
       >
         {t.home.chips.seeInbox}
       </Link>
-      {soon.map((label) => (
-        <Tooltip key={label}>
-          <TooltipTrigger asChild>
-            <span
-              aria-disabled="true"
-              tabIndex={0}
-              className="cursor-not-allowed rounded-full border bg-background px-3.5 py-1.5 text-sm text-muted-foreground/70"
-            >
-              {label}
-              <span className="sr-only"> ({t.home.soon})</span>
-            </span>
-          </TooltipTrigger>
-          <TooltipContent>{t.home.chipSoon}</TooltipContent>
-        </Tooltip>
+      {chips.map((c) => (
+        <Link
+          key={c.label}
+          href={c.href}
+          className="rounded-full border bg-background px-3.5 py-1.5 text-sm hover:border-brand/40"
+        >
+          {c.label}
+        </Link>
       ))}
     </div>
   );

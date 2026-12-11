@@ -48,10 +48,10 @@ export function Sidebar({
   const items: NavItem[] = [
     { href: "/inbox", label: t.nav.inbox, icon: Inbox, badge: newBriefCount },
     { href: "/cases", label: t.nav.cases, icon: FolderOpen },
-    { href: "#", label: t.nav.assistant, icon: Sparkles, soon: true },
-    { href: "#", label: t.nav.playbooks, icon: ListChecks, soon: true },
-    { href: "#", label: t.nav.pieces, icon: Files, soon: true },
-    { href: "#", label: t.nav.officialTexts, icon: Landmark, soon: true },
+    { href: "/assistant", label: t.nav.assistant, icon: Sparkles },
+    { href: "/playbooks", label: t.nav.playbooks, icon: ListChecks },
+    { href: "/pieces", label: t.nav.pieces, icon: Files },
+    { href: "/texts", label: t.nav.officialTexts, icon: Landmark },
   ];
 
   return (
