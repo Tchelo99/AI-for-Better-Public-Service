@@ -30,3 +30,8 @@ export function listRecentCases(professionalId: string, limit = 5) {
     label: `${c.clientFirstName} · ${briefTypeLabel(c.content)}`,
   }));
 }
+
+export const listCases = (professionalId: string) => q.listCases(db, professionalId);
+
+export const getCase = (professionalId: string, caseId: string) =>
+  q.getCase(db, professionalId, caseId);

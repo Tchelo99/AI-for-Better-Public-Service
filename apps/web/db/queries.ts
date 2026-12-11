@@ -116,3 +116,56 @@ export function getCaseIdForBrief(db: Db, briefId: string): string | undefined {
     .where(eq(cases.briefId, briefId))
     .get()?.id;
 }
+
+export type CaseWithBrief = {
+  id: string;
+  acceptedAt: string;
+  status: "open";
+  brief: BriefRecord;
+};
+
+/** Cases of a professional, newest first, each with its (consented) brief. */
+export function listCases(db: Db, professionalId: string): CaseWithBrief[] {
+  return db
+    .select({
+      caseId: cases.id,
+      acceptedAt: cases.acceptedAt,
+      caseStatus: cases.status,
+      ...briefColumns,
+    })
+    .from(cases)
+    .innerJoin(briefs, eq(briefs.id, cases.briefId))
+    .innerJoin(consents, eq(consents.briefId, briefs.id))
+    .where(eq(cases.professionalId, professionalId))
+    .orderBy(desc(cases.acceptedAt))
+    .all()
+    .map(({ caseId, acceptedAt, caseStatus, ...row }) => ({
+      id: caseId,
+      acceptedAt,
+      status: caseStatus,
+      brief: toRecord(row),
+    }));
+}
+
+/** One case, only if it belongs to this professional and its brief is consented. */
+export function getCase(
+  db: Db,
+  professionalId: string,
+  caseId: string,
+): CaseWithBrief | undefined {
+  const row = db
+    .select({
+      caseId: cases.id,
+      acceptedAt: cases.acceptedAt,
+      caseStatus: cases.status,
+      ...briefColumns,
+    })
+    .from(cases)
+    .innerJoin(briefs, eq(briefs.id, cases.briefId))
+    .innerJoin(consents, eq(consents.briefId, briefs.id))
+    .where(and(eq(cases.id, caseId), eq(cases.professionalId, professionalId)))
+    .get();
+  if (!row) return undefined;
+  const { caseId: id, acceptedAt, caseStatus, ...brief } = row;
+  return { id, acceptedAt, status: caseStatus, brief: toRecord(brief) };
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase, runMigrations } from "./client";
-import { countNewBriefs, getBrief, listBriefs } from "./queries";
+import { acceptBrief } from "./mutations";
+import { countNewBriefs, getBrief, getCase, listBriefs, listCases } from "./queries";
 import { briefs } from "./schema";
 import { seed } from "./seed";
 import { seedBriefs } from "./seed-data";
@@ -62,5 +63,24 @@ describe("brief queries", () => {
     const b = getBrief(seededDb(), LAWYER, "brief-yasmine-licenciement");
     expect(b?.consent.givenAt).toBeTruthy();
     expect(b?.content.kind).toBe("lawyer");
+  });
+});
+
+describe("case queries", () => {
+  it("returns a case with its brief for its owner only", () => {
+    const db = seededDb();
+    const c = getCase(db, "pro-notary-bouzid", "case-rachid-succession");
+    expect(c?.brief.clientFirstName).toBe("Rachid");
+    expect(c?.brief.content.kind).toBe("notary");
+    expect(getCase(db, LAWYER, "case-rachid-succession")).toBeUndefined();
+  });
+
+  it("lists a new case after acceptance", () => {
+    const db = seededDb();
+    expect(listCases(db, LAWYER)).toHaveLength(0);
+    const { caseId } = acceptBrief(db, LAWYER, "brief-yasmine-licenciement");
+    const list = listCases(db, LAWYER);
+    expect(list.map((c) => c.id)).toEqual([caseId]);
+    expect(list[0]?.brief.status).toBe("accepted");
   });
 });
