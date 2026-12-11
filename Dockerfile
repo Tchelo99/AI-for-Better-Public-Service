@@ -16,7 +16,8 @@ RUN pnpm install --frozen-lockfile
 FROM deps AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY apps/web apps/web
-RUN pnpm --filter @tajma3t/web build && pnpm --filter @tajma3t/web db:bundle
+RUN pnpm --filter @tajma3t/web build && pnpm --filter @tajma3t/web db:bundle \
+ && cp -RL apps/web/node_modules/better-sqlite3 /better-sqlite3
 
 # Runtime: only the traced server files, static assets, migrations, bootstrap.
 FROM node:24-alpine AS runtime
@@ -30,6 +31,11 @@ COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=node:node /repo/apps/web/db/migrations ./apps/web/db/migrations
 COPY --from=build --chown=node:node /repo/apps/web/dist/bootstrap.cjs ./apps/web/db-bootstrap.cjs
+# Standalone tracing drops better-sqlite3's native binary: ship the full built package
+# and point the traced pnpm path at it.
+COPY --from=build --chown=node:node /better-sqlite3 ./node_modules/better-sqlite3
+RUN for d in node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3; do \
+      rm -rf "$d" && ln -s /app/node_modules/better-sqlite3 "$d"; done
 COPY --chmod=755 deploy/tajma3t-entrypoint.sh /usr/local/bin/tajma3t-entrypoint.sh
 RUN mkdir -p /data && chown node:node /data
 USER node
