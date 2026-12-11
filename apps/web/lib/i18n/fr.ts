@@ -22,6 +22,10 @@ export const fr = {
     noRecentCases: "Aucun dossier pour l'instant.",
     toggleRecentCases: "Afficher ou masquer les dossiers récents",
   },
+  professions: {
+    lawyer: "Avocat",
+    notary: "Notaire",
+  },
   user: {
     title: "Maître",
     plan: "Pro",
@@ -59,6 +63,49 @@ export const fr = {
       findArticle: "Trouver un article",
     },
     soon: "bientôt",
+  },
+  inbox: {
+    title: "Demandes",
+    subtitle: "Briefs transmis par vos futurs clients, avec leur consentement.",
+    tabsLabel: "Filtrer les demandes",
+    tabs: {
+      new: "Nouvelles",
+      accepted: "Acceptées",
+      declined: "Refusées",
+    },
+    listLabel: "Liste des demandes",
+    empty: {
+      new: "Aucune nouvelle demande.",
+      accepted: "Aucune demande acceptée.",
+      declined: "Aucune demande refusée.",
+    },
+    selectHint: "Sélectionnez une demande pour voir le brief.",
+    consent: "Consentement ✓",
+    consentGivenAt: (date: string) => `Consentement donné le ${date}`,
+    receivedAt: (date: string) => `Reçue le ${date}`,
+    status: {
+      new: "Nouvelle",
+      accepted: "Acceptée",
+      declined: "Refusée",
+    },
+    preview: {
+      label: "Aperçu du brief",
+      client: "Client",
+      facts: "Faits",
+      clientRequest: "Demande du client",
+      asset: "Bien",
+      operation: "Opération",
+      documents: (n: number) => (n === 1 ? "1 document joint" : `${n} documents joints`),
+      citedArticles: (n: number) =>
+        n === 0 ? "Aucun article cité" : n === 1 ? "1 article cité" : `${n} articles cités`,
+      missingDocuments: (n: number) =>
+        n === 0 ? "Aucune pièce manquante" : n === 1 ? "1 pièce manquante" : `${n} pièces manquantes`,
+      openQuestions: (n: number) =>
+        n === 1 ? "1 question ouverte" : `${n} questions ouvertes`,
+      openCase: "Ouvrir le dossier",
+    },
+    accept: "Accepter",
+    decline: "Refuser",
   },
 } as const;
 
