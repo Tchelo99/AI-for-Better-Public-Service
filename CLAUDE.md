@@ -1,6 +1,13 @@
 # CLAUDE.md
 
-Guidance for Claude Code working in this repository. Source: *Legal AI Platform Concept Brief* (team concept brief, hackathon 12 December 2026). Working name not chosen yet: do not invent a product name in code, UI copy or commits; use a placeholder such as `APP_NAME` until the team decides.
+Guidance for Claude Code working in this repository. Source: *Legal AI Platform Concept Brief* (team concept brief, hackathon 12 December 2026).
+
+## Product name: Tajma𝟯t
+
+- **Display name (UI, titles, docs):** `Tajma𝟯t`, exactly as written. The `𝟯` is the Unicode character U+1D7EF (mathematical sans-serif bold digit three), not an ASCII `3`. Keep it in one constant (`APP_NAME` in the web app) and never retype it elsewhere.
+- **Arabic name (Arabic UI):** `تجماعت`.
+- **ASCII slug (code, packages, Docker, URLs, env vars, file names):** `tajma3t`. Never put `𝟯` in identifiers, paths, package names, image names or hostnames.
+- **Fallbacks:** make sure the chosen fonts render `𝟯` (test it); for screen readers give the logo/wordmark an `aria-label` of `Tajma3t`.
 
 ## Project in one paragraph
 
@@ -84,6 +91,76 @@ When building the LLM layer, default to the latest Claude models unless the team
 
 **Demo corpus: narrow and clean.** Two or three domains (civil status documents, labor law, property and inheritance basics for notary routing), around 30 to 50 documents, indexed in Arabic and French. The corpus is the slowest part of the build: start it first.
 
+## Web app MVP (current focus)
+
+The web app (lawyers and notaries) is built first. Keep it **simple yet effective: 3 screens, 1 AI action, 1 data object.** The mobile app comes later; until then, briefs come from a seed script.
+
+### Scope
+
+| Screen | What the professional does | AI |
+|---|---|---|
+| **Demandes** (inbox) | Sees incoming briefs (type, case type, wilaya, one-line summary, date, consent badge). Accepts or declines; accepting turns the brief into a case. | None: the brief arrives ready |
+| **Dossier** (case) | Reads the full brief: facts, timeline, parties, what the client wants, documents, cited articles, open questions. Notary: document checklist, received vs missing. | None: displays the brief |
+| **Rédaction** (draft) | One click "Rédiger une mise en demeure", edits it in the editor, exports PDF. | One Claude call: brief + cited articles in, cited draft out |
+
+- **Data object:** the brief, two variants (`LawyerBrief`, `NotaryBrief`), defined once in Zod. Inbox, case page and draft all read it; the mobile app will reuse it.
+- **Inbox source:** seed script with 3 to 5 fictional briefs, including Yasmine's dismissal (Law 90-11) and an apartment purchase (notary bonus).
+- **Out of MVP:** real auth (use a lawyer/notary demo account switcher), research chat, document review, tabular review, agenda, client messages, billing, firm accounts, real verification, editable playbooks.
+- **Done when:** Yasmine's brief appears and can be accepted; the case page shows the cited Law 90-11 articles with links; the draft arrives in under 30 seconds, cites only articles present in the brief, and is editable; the apartment brief shows missing documents.
+
+### Web MVP stack (lightweight)
+
+One Next.js app, no separate backend for the web MVP. FastAPI, LangGraph, Qdrant, Postgres and Langfuse (see Suggested architecture) come later with the AI layer and corpus; the brief already carries its cited articles, so drafting needs no retrieval yet.
+
+| Need | Choice |
+|---|---|
+| App + API | Next.js (App Router), TypeScript, server actions / route handlers |
+| UI | Tailwind + shadcn/ui (Radix), lucide-react icons |
+| Editor | TipTap |
+| Data | SQLite + Drizzle ORM (switch dialect to Postgres later) |
+| Validation / types | Zod |
+| AI | `@anthropic-ai/sdk`, Claude Sonnet 5.5 (`claude-sonnet-5-5`); Opus 5.5 if draft quality falls short |
+| PDF export | Browser print + print CSS (`window.print()`) |
+| Auth | None: cookie-based demo switcher (lawyer / notary) |
+| Language | French UI first; Arabic + RTL (`dir="rtl"`, i18n) later. Brief content may already be Arabic |
+| Deploy | Docker container on the team VM, behind the VM's **existing** Caddy (shared VM: never touch other services, never run a second proxy), SQLite on a named volume. Details in `docs/PRD-web-mvp.md` section 9b. Never commit server addresses, hostnames, keys or credentials |
+| Package manager | pnpm |
+
+Layout:
+
+```
+apps/web/
+  app/(pro)/inbox/page.tsx
+  app/(pro)/cases/[id]/page.tsx
+  app/(pro)/cases/[id]/draft/page.tsx
+  lib/brief.ts        # Zod schemas: LawyerBrief, NotaryBrief
+  lib/db.ts           # Drizzle + SQLite
+  lib/draft.ts        # Claude call: brief -> mise en demeure
+  db/seed.ts          # fictional briefs
+```
+
+`apps/web` leaves room for `apps/mobile` and `services/api` later.
+
+### Design: inspired by Mike, our own modules
+
+General look and interface follow Mike (open-source legal AI, https://github.com/open-legal-products/mike). Borrow the visual style only: no code copied, never reuse Mike's name or logo.
+
+- **Shell:** floating white sidebar card on a light grey background; calm, minimal, generous spacing; rounded cards, subtle borders.
+- **Sidebar (French UI):** Demandes (with new-count badge), Dossiers, Assistant, Playbooks, Pièces, Textes officiels; then collapsible "Dossiers récents"; user card at bottom ("Maître [fictional name] · Avocat · Pro") with the demo switcher. Items not in the MVP can be hidden or shown disabled.
+- **Home:** serif greeting ("Bonjour, Maître X"), a card "3 nouvelles demandes · voir", a centered composer ("Posez une question juridique…", "+ Documents", "Playbooks", send button), disclaimer "Information juridique sourcée, pas un conseil juridique.", quick-action chips (Rédiger une mise en demeure, Résumer le dossier, Vérifier les pièces, Trouver un article).
+- **Dossier:** brief on the left; tabs on the right: Brief, Documents, Articles cités, Pièces (notary only), Rédaction.
+- **Rédaction:** TipTap editor; citations as numbered chips; clicking one opens a side panel with the exact article, date and Journal officiel link.
+- **Our touches:** accent color is the concept brief's dark green (about `#0F5C45`) instead of Mike's black; serif for headings, clean sans for body; Arabic-capable font ready (e.g. IBM Plex Sans Arabic); no model picker; every AI output shows citations and a confidence level, never bare text.
+
+| Mike | Ours | MVP |
+|---|---|---|
+| (none) | Demandes (brief inbox) | Yes |
+| Projects | Dossiers (cases from accepted briefs) | Yes |
+| Assistant | Assistant (cited research) | Later |
+| Workflows | Playbooks (per case type: questions, brief schema, checklist, templates) | Later; seeded behind the scenes |
+| Tabular Review | Pièces (notary checklist, multi-document review) | Later; checklist shown in the case page |
+| Library | Textes officiels (corpus browser) | Later |
+
 ## Hackathon demo script (build toward this)
 
 Persona: Yasmine, 29, employee in Blida.
@@ -125,7 +202,7 @@ Option under discussion: a fee per accepted client request. Must check professio
 
 ## Open decisions (do not assume; ask or keep configurable)
 
-1. Product name.
+1. ~~Product name~~: decided, **Tajma𝟯t** (see top of file).
 2. Free limit: 15 messages per day or per month?
 3. Which features stay free (form filling, contract review)?
 4. Premium and Pro prices; per-client fee or not?
