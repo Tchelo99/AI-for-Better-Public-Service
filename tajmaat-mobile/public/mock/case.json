@@ -1,0 +1,15 @@
+{
+  "_note": "Simulated case progress after the brief is shared. Will come from GET /api/cases/:id. afterSeconds = how long after sharing each status is reached in the demo.",
+  "progress": [
+    { "status": "shared", "afterSeconds": 0 },
+    { "status": "read", "afterSeconds": 4 },
+    { "status": "accepted", "afterSeconds": 8 }
+  ],
+  "lawyerMessage": {
+    "afterSeconds": 10,
+    "text": {
+      "fr": "Bonjour Yasmine, j'ai bien reçu votre dossier. Pouvez-vous apporter vos bulletins de paie originaux au rendez-vous ?",
+      "ar": "مرحباً ياسمين، استلمت ملفك. هل يمكنك إحضار كشوف الرواتب الأصلية إلى الموعد؟"
+    }
+  }
+}

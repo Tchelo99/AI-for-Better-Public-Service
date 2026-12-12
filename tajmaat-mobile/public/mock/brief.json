@@ -1,0 +1,21 @@
+{
+  "_note": "Brief template. Will come from POST /api/brief (AI). {a0}..{a3} are replaced with the chosen answers to the 4 questions.",
+  "labor": {
+    "fr": {
+      "title": "Brief : litige du travail",
+      "facts": ["Mars 2020 : embauche (contrat : {a1}).", "Licenciement sans préavis. Lettre écrite : {a0}. Date : {a3}.", "Motif donné par l’employeur : {a2}."],
+      "parties": "Yasmine BENSALEM, salariée · [Employeur], Blida",
+      "wants": "Contester le licenciement et connaître ses droits à réparation.",
+      "articles": "Loi n° 90-11 du 21 avril 1990, art. 73 et 73-4 [à vérifier]",
+      "open_questions": ["Existe-t-il un règlement intérieur ?", "Des témoins de l’entretien ?"]
+    },
+    "ar": {
+      "title": "ملخص: نزاع عمل",
+      "facts": ["مارس 2020: توظيف بعقد {a1}.", "تسريح دون إشعار مسبق. رسالة مكتوبة: {a0}. التاريخ: {a3}.", "السبب المقدَّم من صاحب العمل: {a2}."],
+      "parties": "ياسمين بن سالم، عاملة · [صاحب العمل]، البليدة",
+      "wants": "الطعن في التسريح ومعرفة حقوقها في التعويض.",
+      "articles": "القانون رقم 90-11 المؤرخ في 21 أبريل 1990، المادتان 73 و73-4 [يُتحقَّق منه]",
+      "open_questions": ["هل يوجد نظام داخلي في المؤسسة؟", "هل هناك شهود على المقابلة؟"]
+    }
+  }
+}

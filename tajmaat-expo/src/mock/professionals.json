@@ -1,0 +1,57 @@
+{
+  "_note": "gender (f/m) picks the right Arabic and French wording. FICTIONAL profiles for the demo. Will come from GET /api/professionals?kind=&wilaya=&specialty=",
+  "lawyer": [
+    {
+      "id": "ar", "gender": "f", "initials": { "fr": "AR", "ar": "أر" },
+      "name": { "fr": "Me Amina Rahmani", "ar": "الأستاذة أمينة رحماني" },
+      "verified": { "fr": "Vérifiée · Barreau de Blida", "ar": "تم التحقق · منظمة المحامين بالبليدة" },
+      "tags": { "fr": ["Droit du travail", "Licenciement", "Sécurité sociale"], "ar": ["قانون العمل", "التسريح", "الضمان الاجتماعي"] },
+      "years": { "fr": "11 ans d’exercice", "ar": "11 سنة من الممارسة" },
+      "place": { "fr": "Blida centre", "ar": "وسط البليدة" },
+      "reply": { "fr": "Répond sous 24 h", "ar": "ترد خلال 24 ساعة" },
+      "why": { "fr": "Spécialiste des licenciements, même wilaya que vous.", "ar": "متخصصة في قضايا التسريح، في نفس ولايتك." }
+    },
+    {
+      "id": "sk", "gender": "m", "initials": { "fr": "SK", "ar": "سق" },
+      "name": { "fr": "Me Sofiane Kaci", "ar": "الأستاذ سفيان قاسي" },
+      "verified": { "fr": "Vérifié · Barreau de Blida", "ar": "تم التحقق · منظمة المحامين بالبليدة" },
+      "tags": { "fr": ["Droit du travail", "Contrats"], "ar": ["قانون العمل", "العقود"] },
+      "years": { "fr": "7 ans d’exercice", "ar": "7 سنوات من الممارسة" },
+      "place": { "fr": "Boufarik", "ar": "بوفاريك" },
+      "reply": { "fr": "Répond sous 48 h", "ar": "يرد خلال 48 ساعة" },
+      "why": { "fr": "Droit du travail, cabinet à 15 min de chez vous.", "ar": "قانون العمل، مكتبه على بعد 15 دقيقة منك." }
+    },
+    {
+      "id": "lo", "gender": "f", "initials": { "fr": "LO", "ar": "لو" },
+      "name": { "fr": "Me Lina Ouali", "ar": "الأستاذة لينا والي" },
+      "verified": { "fr": "Vérifiée · Barreau de Blida", "ar": "تم التحقق · منظمة المحامين بالبليدة" },
+      "tags": { "fr": ["Droit du travail", "Contentieux social", "Commercial"], "ar": ["قانون العمل", "المنازعات الاجتماعية", "تجاري"] },
+      "years": { "fr": "15 ans d’exercice", "ar": "15 سنة من الممارسة" },
+      "place": { "fr": "Blida, Ouled Yaïch", "ar": "البليدة، أولاد يعيش" },
+      "reply": { "fr": "Répond sous 24 h", "ar": "ترد خلال 24 ساعة" },
+      "why": { "fr": "Longue pratique des litiges employeur-salarié.", "ar": "خبرة طويلة في النزاعات بين العامل وصاحب العمل." }
+    }
+  ],
+  "notary": [
+    {
+      "id": "nb", "gender": "f", "initials": { "fr": "NB", "ar": "نب" },
+      "name": { "fr": "Me Nadia Belkacem", "ar": "الأستاذة نادية بلقاسم" },
+      "verified": { "fr": "Vérifiée · Chambre des notaires", "ar": "تم التحقق · غرفة الموثقين" },
+      "tags": { "fr": ["Vente immobilière", "Succession"], "ar": ["بيع عقار", "الميراث"] },
+      "years": { "fr": "12 ans d’exercice", "ar": "12 سنة من الممارسة" },
+      "place": { "fr": "Blida centre", "ar": "وسط البليدة" },
+      "reply": { "fr": "Répond sous 24 h", "ar": "ترد خلال 24 ساعة" },
+      "why": { "fr": "Actes de vente et successions dans votre wilaya.", "ar": "عقود البيع والتركات في ولايتك." }
+    },
+    {
+      "id": "ym", "gender": "m", "initials": { "fr": "YM", "ar": "يم" },
+      "name": { "fr": "Me Yacine Merabet", "ar": "الأستاذ ياسين مرابط" },
+      "verified": { "fr": "Vérifié · Chambre des notaires", "ar": "تم التحقق · غرفة الموثقين" },
+      "tags": { "fr": ["Statuts de société", "Vente immobilière"], "ar": ["القانون الأساسي للشركة", "بيع عقار"] },
+      "years": { "fr": "9 ans d’exercice", "ar": "9 سنوات من الممارسة" },
+      "place": { "fr": "Boufarik", "ar": "بوفاريك" },
+      "reply": { "fr": "Répond sous 48 h", "ar": "يرد خلال 48 ساعة" },
+      "why": { "fr": "Création de sociétés et transactions immobilières.", "ar": "تأسيس الشركات والمعاملات العقارية." }
+    }
+  ]
+}

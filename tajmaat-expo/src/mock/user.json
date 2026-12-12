@@ -1,0 +1,10 @@
+{
+  "_note": "Fictional demo user. Will come from GET /api/me.",
+  "id": "u1",
+  "name": { "fr": "Yasmine", "ar": "ياسمين" },
+  "fullName": { "fr": "Yasmine BENSALEM", "ar": "ياسمين بن سالم" },
+  "wilaya": { "fr": "Blida", "ar": "البليدة" },
+  "messagesLeft": 12,
+  "messagesTotal": 15,
+  "plan": "free"
+}

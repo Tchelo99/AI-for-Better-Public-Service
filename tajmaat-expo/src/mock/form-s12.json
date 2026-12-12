@@ -1,0 +1,13 @@
+{
+  "_note": "Fields read from a FICTIONAL ID card. Will come from POST /api/extract-id (vision model). source: 'id' = copied from the ID card, 'user' = typed by the user.",
+  "fields": [
+    { "key": "nom", "source": "id", "mono": false, "label": { "fr": "Nom", "ar": "اللقب" }, "value": { "fr": "BENSALEM", "ar": "بن سالم" } },
+    { "key": "prenom", "source": "id", "mono": false, "label": { "fr": "Prénom", "ar": "الاسم" }, "value": { "fr": "Yasmine", "ar": "ياسمين" } },
+    { "key": "naiss", "source": "id", "mono": true, "label": { "fr": "Date de naissance", "ar": "تاريخ الميلاد" }, "value": { "fr": "14/03/1997", "ar": "14/03/1997" } },
+    { "key": "lieu", "source": "id", "mono": false, "label": { "fr": "Lieu de naissance", "ar": "مكان الميلاد" }, "value": { "fr": "Blida", "ar": "البليدة" } },
+    { "key": "nin", "source": "id", "mono": true, "label": { "fr": "Numéro d'identification national", "ar": "رقم التعريف الوطني" }, "value": { "fr": "1099 •••• •••• 4521", "ar": "1099 •••• •••• 4521" } },
+    { "key": "pere", "source": "user", "mono": false, "label": { "fr": "Prénom du père", "ar": "اسم الأب" }, "value": { "fr": "Mohamed", "ar": "محمد" } },
+    { "key": "adr", "source": "user", "mono": false, "label": { "fr": "Adresse", "ar": "العنوان" }, "value": { "fr": "Cité des Orangers, Bt 4, Blida", "ar": "حي البرتقال، العمارة 4، البليدة" } }
+  ],
+  "prechecked": ["nom", "prenom"]
+}

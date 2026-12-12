@@ -1,0 +1,20 @@
+{
+  "name": "tajmaat-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tajmaât API: AI assistant (OpenRouter), brief, professionals and cases for the Expo app",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js",
+    "test:llm": "node tests/run-examples.js",
+    "test:flow": "node tests/full-flow.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

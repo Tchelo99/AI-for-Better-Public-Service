@@ -1,0 +1,17 @@
+{
+  "_note": "Qualifying questions for a dismissal. Answers are stored by option index (0, 1, 2) so they stay valid when the language changes.",
+  "labor": {
+    "fr": [
+      { "text": "Avez-vous reçu une lettre de licenciement écrite ?", "options": ["Oui", "Non"] },
+      { "text": "Quel est votre type de contrat ?", "options": ["CDI", "CDD", "Je ne sais pas"] },
+      { "text": "Quel motif votre employeur a-t-il donné ?", "options": ["Faute grave", "Économique", "Aucun motif donné"] },
+      { "text": "Quand le licenciement a-t-il eu lieu ?", "options": ["Moins d’un mois", "1 à 6 mois", "Plus de 6 mois"] }
+    ],
+    "ar": [
+      { "text": "هل استلمت رسالة تسريح مكتوبة؟", "options": ["نعم", "لا"] },
+      { "text": "ما نوع عقد عملك؟", "options": ["غير محدد المدة", "محدد المدة", "لا أعرف"] },
+      { "text": "ما السبب الذي قدّمه صاحب العمل؟", "options": ["خطأ جسيم", "سبب اقتصادي", "لم يُذكر أي سبب"] },
+      { "text": "متى تم التسريح؟", "options": ["أقل من شهر", "من شهر إلى 6 أشهر", "أكثر من 6 أشهر"] }
+    ]
+  }
+}

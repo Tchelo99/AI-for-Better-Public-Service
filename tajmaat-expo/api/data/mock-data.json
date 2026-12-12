@@ -1,0 +1,660 @@
+{
+  "_readme": "All demo data of Tajmaât in one file. The API serves it, and the Expo app can bundle it as an offline fallback. Everything here is FICTIONAL except the corpus references, whose texts are summaries to replace with the official wording (verified:false).",
+  "user": {
+    "id": "u1",
+    "name": {
+      "fr": "Yasmine",
+      "ar": "ياسمين"
+    },
+    "fullName": {
+      "fr": "Yasmine BENSALEM",
+      "ar": "ياسمين بن سالم"
+    },
+    "wilaya": {
+      "fr": "Blida",
+      "ar": "البليدة"
+    },
+    "messagesLeft": 12,
+    "messagesTotal": 15,
+    "plan": "free"
+  },
+  "professionals": {
+    "lawyer": [
+      {
+        "id": "ar",
+        "gender": "f",
+        "initials": {
+          "fr": "AR",
+          "ar": "أر"
+        },
+        "name": {
+          "fr": "Me Amina Rahmani",
+          "ar": "الأستاذة أمينة رحماني"
+        },
+        "verified": {
+          "fr": "Vérifiée · Barreau de Blida",
+          "ar": "تم التحقق · منظمة المحامين بالبليدة"
+        },
+        "tags": {
+          "fr": [
+            "Droit du travail",
+            "Licenciement",
+            "Sécurité sociale"
+          ],
+          "ar": [
+            "قانون العمل",
+            "التسريح",
+            "الضمان الاجتماعي"
+          ]
+        },
+        "years": {
+          "fr": "11 ans d’exercice",
+          "ar": "11 سنة من الممارسة"
+        },
+        "place": {
+          "fr": "Blida centre",
+          "ar": "وسط البليدة"
+        },
+        "reply": {
+          "fr": "Répond sous 24 h",
+          "ar": "ترد خلال 24 ساعة"
+        },
+        "why": {
+          "fr": "Spécialiste des licenciements, même wilaya que vous.",
+          "ar": "متخصصة في قضايا التسريح، في نفس ولايتك."
+        }
+      },
+      {
+        "id": "sk",
+        "gender": "m",
+        "initials": {
+          "fr": "SK",
+          "ar": "سق"
+        },
+        "name": {
+          "fr": "Me Sofiane Kaci",
+          "ar": "الأستاذ سفيان قاسي"
+        },
+        "verified": {
+          "fr": "Vérifié · Barreau de Blida",
+          "ar": "تم التحقق · منظمة المحامين بالبليدة"
+        },
+        "tags": {
+          "fr": [
+            "Droit du travail",
+            "Contrats"
+          ],
+          "ar": [
+            "قانون العمل",
+            "العقود"
+          ]
+        },
+        "years": {
+          "fr": "7 ans d’exercice",
+          "ar": "7 سنوات من الممارسة"
+        },
+        "place": {
+          "fr": "Boufarik",
+          "ar": "بوفاريك"
+        },
+        "reply": {
+          "fr": "Répond sous 48 h",
+          "ar": "يرد خلال 48 ساعة"
+        },
+        "why": {
+          "fr": "Droit du travail, cabinet à 15 min de chez vous.",
+          "ar": "قانون العمل، مكتبه على بعد 15 دقيقة منك."
+        }
+      },
+      {
+        "id": "lo",
+        "gender": "f",
+        "initials": {
+          "fr": "LO",
+          "ar": "لو"
+        },
+        "name": {
+          "fr": "Me Lina Ouali",
+          "ar": "الأستاذة لينا والي"
+        },
+        "verified": {
+          "fr": "Vérifiée · Barreau de Blida",
+          "ar": "تم التحقق · منظمة المحامين بالبليدة"
+        },
+        "tags": {
+          "fr": [
+            "Droit du travail",
+            "Contentieux social",
+            "Commercial"
+          ],
+          "ar": [
+            "قانون العمل",
+            "المنازعات الاجتماعية",
+            "تجاري"
+          ]
+        },
+        "years": {
+          "fr": "15 ans d’exercice",
+          "ar": "15 سنة من الممارسة"
+        },
+        "place": {
+          "fr": "Blida, Ouled Yaïch",
+          "ar": "البليدة، أولاد يعيش"
+        },
+        "reply": {
+          "fr": "Répond sous 24 h",
+          "ar": "ترد خلال 24 ساعة"
+        },
+        "why": {
+          "fr": "Longue pratique des litiges employeur-salarié.",
+          "ar": "خبرة طويلة في النزاعات بين العامل وصاحب العمل."
+        }
+      }
+    ],
+    "notary": [
+      {
+        "id": "nb",
+        "gender": "f",
+        "initials": {
+          "fr": "NB",
+          "ar": "نب"
+        },
+        "name": {
+          "fr": "Me Nadia Belkacem",
+          "ar": "الأستاذة نادية بلقاسم"
+        },
+        "verified": {
+          "fr": "Vérifiée · Chambre des notaires",
+          "ar": "تم التحقق · غرفة الموثقين"
+        },
+        "tags": {
+          "fr": [
+            "Vente immobilière",
+            "Succession"
+          ],
+          "ar": [
+            "بيع عقار",
+            "الميراث"
+          ]
+        },
+        "years": {
+          "fr": "12 ans d’exercice",
+          "ar": "12 سنة من الممارسة"
+        },
+        "place": {
+          "fr": "Blida centre",
+          "ar": "وسط البليدة"
+        },
+        "reply": {
+          "fr": "Répond sous 24 h",
+          "ar": "ترد خلال 24 ساعة"
+        },
+        "why": {
+          "fr": "Actes de vente et successions dans votre wilaya.",
+          "ar": "عقود البيع والتركات في ولايتك."
+        }
+      },
+      {
+        "id": "ym",
+        "gender": "m",
+        "initials": {
+          "fr": "YM",
+          "ar": "يم"
+        },
+        "name": {
+          "fr": "Me Yacine Merabet",
+          "ar": "الأستاذ ياسين مرابط"
+        },
+        "verified": {
+          "fr": "Vérifié · Chambre des notaires",
+          "ar": "تم التحقق · غرفة الموثقين"
+        },
+        "tags": {
+          "fr": [
+            "Statuts de société",
+            "Vente immobilière"
+          ],
+          "ar": [
+            "القانون الأساسي للشركة",
+            "بيع عقار"
+          ]
+        },
+        "years": {
+          "fr": "9 ans d’exercice",
+          "ar": "9 سنوات من الممارسة"
+        },
+        "place": {
+          "fr": "Boufarik",
+          "ar": "بوفاريك"
+        },
+        "reply": {
+          "fr": "Répond sous 48 h",
+          "ar": "يرد خلال 48 ساعة"
+        },
+        "why": {
+          "fr": "Création de sociétés et transactions immobilières.",
+          "ar": "تأسيس الشركات والمعاملات العقارية."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "labor": {
+      "fr": [
+        {
+          "text": "Avez-vous reçu une lettre de licenciement écrite ?",
+          "options": [
+            "Oui",
+            "Non"
+          ]
+        },
+        {
+          "text": "Quel est votre type de contrat ?",
+          "options": [
+            "CDI",
+            "CDD",
+            "Je ne sais pas"
+          ]
+        },
+        {
+          "text": "Quel motif votre employeur a-t-il donné ?",
+          "options": [
+            "Faute grave",
+            "Économique",
+            "Aucun motif donné"
+          ]
+        },
+        {
+          "text": "Quand le licenciement a-t-il eu lieu ?",
+          "options": [
+            "Moins d’un mois",
+            "1 à 6 mois",
+            "Plus de 6 mois"
+          ]
+        }
+      ],
+      "ar": [
+        {
+          "text": "هل استلمت رسالة تسريح مكتوبة؟",
+          "options": [
+            "نعم",
+            "لا"
+          ]
+        },
+        {
+          "text": "ما نوع عقد عملك؟",
+          "options": [
+            "غير محدد المدة",
+            "محدد المدة",
+            "لا أعرف"
+          ]
+        },
+        {
+          "text": "ما السبب الذي قدّمه صاحب العمل؟",
+          "options": [
+            "خطأ جسيم",
+            "سبب اقتصادي",
+            "لم يُذكر أي سبب"
+          ]
+        },
+        {
+          "text": "متى تم التسريح؟",
+          "options": [
+            "أقل من شهر",
+            "من شهر إلى 6 أشهر",
+            "أكثر من 6 أشهر"
+          ]
+        }
+      ]
+    }
+  },
+  "forms": {
+    "s12": {
+      "fields": [
+        {
+          "key": "nom",
+          "source": "id",
+          "mono": false,
+          "label": {
+            "fr": "Nom",
+            "ar": "اللقب"
+          },
+          "value": {
+            "fr": "BENSALEM",
+            "ar": "بن سالم"
+          }
+        },
+        {
+          "key": "prenom",
+          "source": "id",
+          "mono": false,
+          "label": {
+            "fr": "Prénom",
+            "ar": "الاسم"
+          },
+          "value": {
+            "fr": "Yasmine",
+            "ar": "ياسمين"
+          }
+        },
+        {
+          "key": "naiss",
+          "source": "id",
+          "mono": true,
+          "label": {
+            "fr": "Date de naissance",
+            "ar": "تاريخ الميلاد"
+          },
+          "value": {
+            "fr": "14/03/1997",
+            "ar": "14/03/1997"
+          }
+        },
+        {
+          "key": "lieu",
+          "source": "id",
+          "mono": false,
+          "label": {
+            "fr": "Lieu de naissance",
+            "ar": "مكان الميلاد"
+          },
+          "value": {
+            "fr": "Blida",
+            "ar": "البليدة"
+          }
+        },
+        {
+          "key": "nin",
+          "source": "id",
+          "mono": true,
+          "label": {
+            "fr": "Numéro d'identification national",
+            "ar": "رقم التعريف الوطني"
+          },
+          "value": {
+            "fr": "1099 •••• •••• 4521",
+            "ar": "1099 •••• •••• 4521"
+          }
+        },
+        {
+          "key": "pere",
+          "source": "user",
+          "mono": false,
+          "label": {
+            "fr": "Prénom du père",
+            "ar": "اسم الأب"
+          },
+          "value": {
+            "fr": "Mohamed",
+            "ar": "محمد"
+          }
+        },
+        {
+          "key": "adr",
+          "source": "user",
+          "mono": false,
+          "label": {
+            "fr": "Adresse",
+            "ar": "العنوان"
+          },
+          "value": {
+            "fr": "Cité des Orangers, Bt 4, Blida",
+            "ar": "حي البرتقال، العمارة 4، البليدة"
+          }
+        }
+      ],
+      "prechecked": [
+        "nom",
+        "prenom"
+      ]
+    }
+  },
+  "briefTemplates": {
+    "labor": {
+      "fr": {
+        "title": "Brief : litige du travail",
+        "facts": [
+          "Mars 2020 : embauche (contrat : {a1}).",
+          "Licenciement sans préavis. Lettre écrite : {a0}. Date : {a3}.",
+          "Motif donné par l’employeur : {a2}."
+        ],
+        "parties": "Yasmine BENSALEM, salariée · [Employeur], Blida",
+        "wants": "Contester le licenciement et connaître ses droits à réparation.",
+        "articles": "Loi n° 90-11 du 21 avril 1990, art. 73 et 73-4 [à vérifier]",
+        "open_questions": [
+          "Existe-t-il un règlement intérieur ?",
+          "Des témoins de l’entretien ?"
+        ]
+      },
+      "ar": {
+        "title": "ملخص: نزاع عمل",
+        "facts": [
+          "مارس 2020: توظيف بعقد {a1}.",
+          "تسريح دون إشعار مسبق. رسالة مكتوبة: {a0}. التاريخ: {a3}.",
+          "السبب المقدَّم من صاحب العمل: {a2}."
+        ],
+        "parties": "ياسمين بن سالم، عاملة · [صاحب العمل]، البليدة",
+        "wants": "الطعن في التسريح ومعرفة حقوقها في التعويض.",
+        "articles": "القانون رقم 90-11 المؤرخ في 21 أبريل 1990، المادتان 73 و73-4 [يُتحقَّق منه]",
+        "open_questions": [
+          "هل يوجد نظام داخلي في المؤسسة؟",
+          "هل هناك شهود على المقابلة؟"
+        ]
+      }
+    }
+  },
+  "caseProgress": {
+    "progress": [
+      {
+        "status": "shared",
+        "afterSeconds": 0
+      },
+      {
+        "status": "read",
+        "afterSeconds": 4
+      },
+      {
+        "status": "accepted",
+        "afterSeconds": 8
+      }
+    ],
+    "lawyerMessage": {
+      "afterSeconds": 10,
+      "text": {
+        "fr": "Bonjour Yasmine, j'ai bien reçu votre dossier. Pouvez-vous apporter vos bulletins de paie originaux au rendez-vous ?",
+        "ar": "مرحباً ياسمين، استلمت ملفك. هل يمكنك إحضار كشوف الرواتب الأصلية إلى الموعد؟"
+      }
+    }
+  },
+  "corpus": [
+    {
+      "id": "s12-portal",
+      "domain": "s12",
+      "verified": true,
+      "url": "http://demande12s.interieur.gov.dz",
+      "date": "11/12/2026",
+      "dateKind": "seen",
+      "title": {
+        "fr": "Portail de demande du 12S, ministère de l'Intérieur",
+        "ar": "بوابة طلب شهادة 12S، وزارة الداخلية"
+      },
+      "ref": {
+        "fr": "Service en ligne 12S",
+        "ar": "الخدمة الإلكترونية 12S"
+      },
+      "text": "L'extrait d'acte de naissance spécial 12S (aussi écrit S12) est délivré à partir du registre national numérisé de l'état civil. Il est demandé pour le passeport biométrique et la carte nationale d'identité biométrique. La demande peut se faire en ligne sur le portail demande12s.interieur.gov.dz, ou auprès du service d'état civil de la commune (APC). Le demandeur renseigne ses informations telles qu'elles figurent sur son acte de naissance, et peut suivre sa demande en ligne avec un numéro de demande."
+    },
+    {
+      "id": "l9011-73",
+      "domain": "labor",
+      "verified": false,
+      "url": "https://www.joradp.dz",
+      "date": "21/04/1990",
+      "title": {
+        "fr": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail",
+        "ar": "القانون رقم 90-11 المؤرخ في 21 أبريل 1990 المتعلق بعلاقات العمل"
+      },
+      "ref": {
+        "fr": "Art. 73",
+        "ar": "المادة 73"
+      },
+      "text": "Résumé : le licenciement disciplinaire intervient en cas de faute grave commise par le travailleur, selon les cas prévus par la loi et le règlement intérieur. Il doit respecter une procédure : notification écrite de la décision et audition préalable du travailleur, qui peut se faire assister."
+    },
+    {
+      "id": "l9011-73-4",
+      "domain": "labor",
+      "verified": false,
+      "url": "https://www.joradp.dz",
+      "date": "21/04/1990",
+      "title": {
+        "fr": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail",
+        "ar": "القانون رقم 90-11 المؤرخ في 21 أبريل 1990 المتعلق بعلاقات العمل"
+      },
+      "ref": {
+        "fr": "Art. 73-4",
+        "ar": "المادة 73-4"
+      },
+      "text": "Résumé : un licenciement intervenu en violation de ces dispositions est présumé abusif. Le tribunal peut ordonner la réintégration du travailleur avec maintien de ses avantages acquis, ou, en cas de refus de l'une des parties, lui accorder une indemnité qui ne peut être inférieure à six mois de salaire."
+    },
+    {
+      "id": "cc-324bis1",
+      "domain": "property",
+      "verified": false,
+      "url": "https://www.joradp.dz",
+      "date": "",
+      "title": {
+        "fr": "Code civil algérien",
+        "ar": "القانون المدني الجزائري"
+      },
+      "ref": {
+        "fr": "Art. 324 bis 1",
+        "ar": "المادة 324 مكرر 1"
+      },
+      "text": "Résumé : les actes portant transfert de propriété d'un immeuble doivent, sous peine de nullité, être établis en la forme authentique, c'est-à-dire devant un notaire."
+    }
+  ],
+  "demoAnswers": {
+    "intents": [
+      {
+        "id": "labor",
+        "keywords": [
+          "licenci",
+          "préavis",
+          "renvoy",
+          "viré",
+          "تسريح",
+          "طرد",
+          "فصل من العمل"
+        ]
+      },
+      {
+        "id": "s12",
+        "keywords": [
+          "s12",
+          "s 12",
+          "12s",
+          "acte de naissance",
+          "extrait de naissance",
+          "شهادة الميلاد",
+          "عقد الميلاد"
+        ]
+      },
+      {
+        "id": "refusal",
+        "keywords": [
+          "maroc",
+          "المغرب",
+          "tunisie",
+          "تونس",
+          "météo",
+          "الطقس",
+          "football",
+          "كرة القدم"
+        ]
+      }
+    ],
+    "answers": {
+      "fr": {
+        "s12": {
+          "type": "procedure",
+          "tag": "Démarche administrative",
+          "confidence": "high",
+          "next": "fill_form",
+          "summary": "Le S12 est l'extrait d'acte de naissance spécial, demandé notamment pour un passeport ou une carte d'identité biométrique.",
+          "steps": [
+            "Faites la demande au service d'état civil de votre APC, ou en ligne sur le portail 12S du ministère de l'Intérieur.",
+            "Renseignez vos informations exactement comme sur votre acte de naissance.",
+            "Suivez votre demande avec son numéro, puis retirez votre S12."
+          ],
+          "documents": [
+            "Pièce d'identité en cours de validité",
+            "Numéro d'identification national (NIN)"
+          ],
+          "source_ids": [
+            "s12-portal"
+          ]
+        },
+        "labor": {
+          "type": "law",
+          "tag": "Droit du travail",
+          "confidence": "medium",
+          "next": "questions",
+          "summary": "Le licenciement est encadré par la loi relative aux relations de travail. Il doit reposer sur une faute grave et suivre une procédure précise. Sinon, il est présumé abusif. La réponse dépend de votre situation exacte : quatre questions pour mieux comprendre.",
+          "source_ids": [
+            "l9011-73",
+            "l9011-73-4"
+          ]
+        },
+        "refusal": {
+          "type": "refusal",
+          "text": "Je réponds uniquement à partir des textes officiels algériens. Votre question sort de ce cadre : je n'ai aucune source fiable pour y répondre, donc je ne réponds pas."
+        },
+        "no_source": {
+          "type": "no_source",
+          "text": "Je ne trouve pas de source officielle sur ce point dans ma base. Je préfère ne pas deviner. Vous pouvez reformuler, ou demander au guichet de votre APC."
+        }
+      },
+      "ar": {
+        "s12": {
+          "type": "procedure",
+          "tag": "إجراء إداري",
+          "confidence": "high",
+          "next": "fill_form",
+          "summary": "شهادة الميلاد S12 هي المستخرج الخاص من عقد الميلاد، وتُطلب خاصةً لاستخراج جواز السفر أو بطاقة التعريف البيومترية.",
+          "steps": [
+            "قدّم الطلب لدى مصلحة الحالة المدنية في بلديتك، أو عبر بوابة 12S الإلكترونية لوزارة الداخلية.",
+            "املأ معلوماتك كما هي مكتوبة في عقد ميلادك تماماً.",
+            "تابع طلبك برقمه، ثم استلم شهادتك."
+          ],
+          "documents": [
+            "وثيقة هوية سارية المفعول",
+            "رقم التعريف الوطني (NIN)"
+          ],
+          "source_ids": [
+            "s12-portal"
+          ]
+        },
+        "labor": {
+          "type": "law",
+          "tag": "قانون العمل",
+          "confidence": "medium",
+          "next": "questions",
+          "summary": "التسريح يخضع للقانون المتعلق بعلاقات العمل، ويجب أن يستند إلى خطأ جسيم وأن يتبع إجراءات محددة، وإلا اعتُبر تعسفياً. الجواب يتوقف على وضعيتك بالتحديد: أربعة أسئلة لفهمها أكثر.",
+          "source_ids": [
+            "l9011-73",
+            "l9011-73-4"
+          ]
+        },
+        "refusal": {
+          "type": "refusal",
+          "text": "أجيب فقط انطلاقاً من النصوص الرسمية الجزائرية. سؤالك خارج هذا الإطار: ليس لدي أي مصدر موثوق للإجابة عنه، لذلك لن أجيب."
+        },
+        "no_source": {
+          "type": "no_source",
+          "text": "لا أجد مصدراً رسمياً حول هذه النقطة في قاعدتي. أفضّل ألا أخمّن. يمكنك إعادة صياغة السؤال، أو الاستفسار في شباك بلديتك."
+        }
+      }
+    },
+    "_note": "Demo answers used in mock mode and as fallback. source_ids point to the corpus; the server (and the app fallback) turn them into full sources."
+  }
+}

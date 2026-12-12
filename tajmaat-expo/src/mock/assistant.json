@@ -1,0 +1,82 @@
+{
+  "_note": "Demo answers. Will come from POST /api/ask. Intents are checked in order and the first keyword found wins (keywords are lowercase, matched as words). Sources marked verified:false must be checked against the Journal officiel.",
+  "intents": [
+    { "id": "labor", "keywords": ["licenci", "préavis", "renvoy", "viré", "تسريح", "طرد", "فصل من العمل"] },
+    { "id": "s12", "keywords": ["s12", "s 12", "12s", "acte de naissance", "extrait de naissance", "شهادة الميلاد", "عقد الميلاد"] },
+    { "id": "refusal", "keywords": ["maroc", "المغرب", "tunisie", "تونس", "météo", "الطقس", "football", "كرة القدم"] }
+  ],
+  "answers": {
+    "fr": {
+      "s12": {
+        "type": "procedure",
+        "tag": "Démarche administrative",
+        "confidence": "high",
+        "next": "fill_form",
+        "summary": "Le S12 est l'extrait d'acte de naissance spécial, demandé notamment pour un passeport ou une carte d'identité biométrique.",
+        "steps": [
+          "Faites la demande au service d'état civil de votre APC, ou en ligne sur le portail 12S du ministère de l'Intérieur.",
+          "Renseignez vos informations exactement comme sur votre acte de naissance.",
+          "Suivez votre demande avec son numéro, puis retirez votre S12."
+        ],
+        "documents": ["Pièce d'identité en cours de validité", "Numéro d'identification national (NIN)"],
+        "sources": [
+          { "title": "Portail de demande du 12S, ministère de l'Intérieur", "ref": "Service en ligne 12S", "date": "11/12/2026", "dateKind": "seen", "url": "http://demande12s.interieur.gov.dz", "verified": true }
+        ]
+      },
+      "labor": {
+        "type": "law",
+        "tag": "Droit du travail",
+        "confidence": "medium",
+        "next": "questions",
+        "summary": "Le licenciement est encadré par la loi relative aux relations de travail. Il doit reposer sur une faute grave et suivre une procédure précise. Sinon, il est présumé abusif. La réponse dépend de votre situation exacte : quatre questions pour mieux comprendre.",
+        "sources": [
+          { "title": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail", "ref": "Art. 73 et 73-4", "date": "21/04/1990", "url": "https://www.joradp.dz", "verified": false }
+        ]
+      },
+      "refusal": {
+        "type": "refusal",
+        "text": "Je réponds uniquement à partir des textes officiels algériens. Votre question sort de ce cadre : je n'ai aucune source fiable pour y répondre, donc je ne réponds pas."
+      },
+      "no_source": {
+        "type": "no_source",
+        "text": "Je ne trouve pas de source officielle sur ce point dans ma base. Je préfère ne pas deviner. Vous pouvez reformuler, ou demander au guichet de votre APC."
+      }
+    },
+    "ar": {
+      "s12": {
+        "type": "procedure",
+        "tag": "إجراء إداري",
+        "confidence": "high",
+        "next": "fill_form",
+        "summary": "شهادة الميلاد S12 هي المستخرج الخاص من عقد الميلاد، وتُطلب خاصةً لاستخراج جواز السفر أو بطاقة التعريف البيومترية.",
+        "steps": [
+          "قدّم الطلب لدى مصلحة الحالة المدنية في بلديتك، أو عبر بوابة 12S الإلكترونية لوزارة الداخلية.",
+          "املأ معلوماتك كما هي مكتوبة في عقد ميلادك تماماً.",
+          "تابع طلبك برقمه، ثم استلم شهادتك."
+        ],
+        "documents": ["وثيقة هوية سارية المفعول", "رقم التعريف الوطني (NIN)"],
+        "sources": [
+          { "title": "بوابة طلب شهادة 12S، وزارة الداخلية", "ref": "الخدمة الإلكترونية 12S", "date": "11/12/2026", "dateKind": "seen", "url": "http://demande12s.interieur.gov.dz", "verified": true }
+        ]
+      },
+      "labor": {
+        "type": "law",
+        "tag": "قانون العمل",
+        "confidence": "medium",
+        "next": "questions",
+        "summary": "التسريح يخضع للقانون المتعلق بعلاقات العمل، ويجب أن يستند إلى خطأ جسيم وأن يتبع إجراءات محددة، وإلا اعتُبر تعسفياً. الجواب يتوقف على وضعيتك بالتحديد: أربعة أسئلة لفهمها أكثر.",
+        "sources": [
+          { "title": "القانون رقم 90-11 المؤرخ في 21 أبريل 1990 المتعلق بعلاقات العمل", "ref": "المادتان 73 و73-4", "date": "21/04/1990", "url": "https://www.joradp.dz", "verified": false }
+        ]
+      },
+      "refusal": {
+        "type": "refusal",
+        "text": "أجيب فقط انطلاقاً من النصوص الرسمية الجزائرية. سؤالك خارج هذا الإطار: ليس لدي أي مصدر موثوق للإجابة عنه، لذلك لن أجيب."
+      },
+      "no_source": {
+        "type": "no_source",
+        "text": "لا أجد مصدراً رسمياً حول هذه النقطة في قاعدتي. أفضّل ألا أخمّن. يمكنك إعادة صياغة السؤال، أو الاستفسار في شباك بلديتك."
+      }
+    }
+  }
+}
