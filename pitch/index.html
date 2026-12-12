@@ -112,7 +112,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .nxt{margin-top:16px;border-radius:14px;background:var(--rose);padding:13px 16px;display:flex;align-items:center;gap:10px;font-size:17px;color:#8E0B24;font-weight:500}
 .disc{margin-top:12px;font-size:13.5px;color:var(--muted)}
 .answer.compact{padding:16px 15px;border-radius:18px}
-.answer.compact .a-head{font-size:10px;gap:7px}
+.answer.compact .a-head{font-size:11px;gap:7px}
 .answer.compact .a-text{font-size:13.5px;margin-top:9px}
 .answer.compact .cite{font-size:11px;padding:8px 9px;margin-top:10px;gap:7px;border-radius:10px}
 .answer.compact .cite .n{width:18px;height:18px;font-size:10px;line-height:18px;border-radius:5px}
@@ -125,14 +125,6 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .lscreen{border-radius:18px 18px 6px 6px;background:#071A10;padding:12px;box-shadow:0 60px 110px -40px rgba(0,0,0,.5)}
 .lview{background:var(--mist);border-radius:8px;overflow:hidden;display:grid;color:var(--text)}
 .lbase{height:16px;margin:0 -36px;border-radius:0 0 22px 22px;background:linear-gradient(#DDE3E0,#9EA8A3)}
-.lside{background:#fff;margin:10px 0 10px 10px;border-radius:10px;padding:14px 12px;font-size:11.5px;display:flex;flex-direction:column;gap:9px;box-shadow:0 0 0 1px var(--line)}
-.lside .wm{font-size:16px;margin-bottom:6px}
-.lside>span:not(.wm){display:flex;justify-content:space-between;color:var(--muted)}
-.lside>span.on{color:var(--text);font-weight:600}
-.lside em{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:0 6px;font-size:10px}
-.lmain{padding:16px 16px 10px;display:flex;flex-direction:column;gap:9px}
-.lmain h4{font:500 21px var(--serif);display:flex;justify-content:space-between;align-items:center}
-.lmain h4 small{font:600 11px var(--sans);color:var(--red);background:var(--rose);border-radius:8px;padding:4px 8px}
 .lrow{background:#fff;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12.5px;box-shadow:0 0 0 1px var(--line)}
 .lrow b{font-weight:600}
 .lrow small{color:var(--muted);font-size:11px}
@@ -184,27 +176,6 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pro-strip svg{color:#fff;font-size:26px}
 .pro-strip b{font-weight:700;border-bottom:3px solid var(--red-l)}
 
-/* ---------- S4 ecosystem ---------- */
-.eco{position:absolute;left:120px;right:120px;top:370px;height:520px}
-.eco svg.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.links path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:8 12;animation:dash 1.4s linear infinite;opacity:.55}
-.links circle{fill:var(--red)}
-.core{position:absolute;left:670px;top:60px;width:340px;height:340px}
-.ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(0,98,51,.4);animation:spin 50s linear infinite}
-.ring.r2{inset:45px;border-style:solid;border-color:rgba(210,16,52,.25);animation-duration:80s;animation-direction:reverse}
-.disk{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#0E9156,var(--deep));display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 30px 60px -20px rgba(0,98,51,.6)}
-.disk b{font:500 24px/1.1 var(--serif)}
-.disk small{display:block;margin-top:8px;font-size:13px;letter-spacing:.14em;color:var(--mint)}
-.route{position:absolute;white-space:nowrap;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:600;color:var(--green);box-shadow:0 0 0 1px var(--line),0 12px 24px -14px rgba(0,0,0,.3);transform:translate(-50%,-50%)}
-.route.esc{color:var(--red);box-shadow:0 0 0 1px rgba(210,16,52,.35),0 12px 24px -14px rgba(0,0,0,.3)}
-.cap{position:absolute;text-align:center}
-.cap b{display:block;font:500 26px var(--serif)}
-.cap small{display:block;margin-top:6px;font-size:17px;color:var(--muted)}
-.jobs{position:absolute;left:120px;right:120px;bottom:70px;display:flex;gap:14px;justify-content:center;align-items:center}
-.jobs .label{margin-right:10px}
-.jobs span.j{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:14px 22px;font-size:19px;font-weight:500;box-shadow:0 0 0 1px var(--line)}
-.jobs span.j svg{color:var(--red)}
-
 /* ---------- S5 journey ---------- */
 .journey{position:absolute;left:120px;right:120px;top:380px;height:270px}
 .steps{position:absolute;left:190px;right:330px;top:20px;display:grid;grid-template-columns:repeat(6,1fr)}
@@ -225,7 +196,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .bh .ok{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;color:var(--green);background:var(--mint-2);border-radius:999px;padding:7px 12px}
 .bgrid{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .bf{border-radius:14px;background:var(--mist);padding:13px 15px}
-.bf small{display:block;font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bf small{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .bf div{margin-top:7px;font-size:16px;line-height:1.35}
 .bf.c small{color:var(--red)}
 .btext h3{font:400 36px/1.18 var(--serif);letter-spacing:-.015em}
@@ -274,7 +245,10 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .stats{position:absolute;right:120px;top:170px;display:flex;gap:56px}
 .stat b{display:block;font:500 84px/1 var(--serif);color:var(--green);letter-spacing:-.03em}
 .stat:nth-child(2) b{color:var(--red)}
-.stat span{display:block;margin-top:8px;font-size:17px;color:var(--muted);max-width:200px;line-height:1.35}
+.stat span{display:block;margin-top:8px;font-size:17px;color:var(--muted);max-width:220px;line-height:1.35}
+.stat span small{display:block;margin-top:4px;font-size:14px;color:var(--green)}
+.rule{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:16px;color:var(--muted)}
+.rule svg{color:var(--green);font-size:20px}
 .impact{position:absolute;left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .ic{background:#fff;border-radius:28px;padding:38px 38px 44px;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,46,25,.35)}
 .ic .ico{width:56px;height:56px;border-radius:16px;background:var(--mint-2);color:var(--green);display:grid;place-items:center;font-size:28px}
@@ -294,28 +268,40 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .biz>div:nth-child(4) b{color:var(--red)}
 
 /* ---------- S9 close ---------- */
-.road{position:absolute;left:120px;top:240px;width:780px}
-.rl{margin-top:36px;position:relative;padding-left:50px;display:flex;flex-direction:column;gap:46px}
+.road{position:absolute;left:120px;top:190px;width:800px}
+.rl{margin-top:30px;position:relative;padding-left:50px;display:flex;flex-direction:column;gap:28px}
 .rl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(#fff,rgba(255,255,255,.12))}
 .rv{position:relative}
 .rv::before{content:"";position:absolute;left:-48px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--deep);border:2px solid #fff}
 .rv.now::before{background:var(--red);border-color:var(--red);animation:pulse 2s infinite}
 .rv small{font:700 14px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.85}
 .rv.now small{color:#fff;opacity:1}
-.rv h3{margin-top:12px;font:500 38px/1.15 var(--serif)}
-.rv p{margin-top:10px;font-size:21px;line-height:1.5;color:var(--sub)}
-.close{position:absolute;left:1000px;right:120px;top:230px}
+.rv h3{margin-top:10px;font:500 31px/1.15 var(--serif)}
+.rv p{margin-top:8px;font-size:18.5px;line-height:1.45;color:var(--sub)}
+.rv.done::before{background:#fff;border-color:#fff}
+.rv.done small{color:var(--mint);opacity:1}
+.close{position:absolute;left:1000px;right:120px;top:180px}
 .close .hl2{display:flex;align-items:baseline;gap:30px}
-.close .wm{font-size:150px}
-.close .hl2 .ar{font-size:56px;color:rgba(255,255,255,.85)}
-.close h2{margin-top:44px;font:400 58px/1.12 var(--serif);letter-spacing:-.02em}
+.close .wm{font-size:120px}
+.close .hl2 .ar{font-size:46px;color:rgba(255,255,255,.85)}
+.close h2{margin-top:26px;font:400 50px/1.12 var(--serif);letter-spacing:-.02em}
 .close h2 em{font-style:italic}
-.meaning{margin-top:28px;font-size:20px;line-height:1.55;color:var(--sub);max-width:760px;border-left:3px solid var(--red-l);padding-left:20px}
+.meaning{margin-top:20px;font-size:18px;line-height:1.55;color:var(--sub);max-width:760px;border-left:3px solid var(--red-l);padding-left:20px}
 .meaning b{color:#fff;font-weight:600}
-.cta{margin-top:40px;display:flex;gap:14px;align-items:center}
+.cta{margin-top:24px;display:flex;gap:14px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:17px 28px;font-size:21px;font-weight:600}
 .btn.red{background:var(--red);color:#fff;animation:pulse 2.2s 1.5s infinite}
 .btn.ghost{background:#fff;color:var(--green);font-weight:600}
+.ask{margin-top:24px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:18px 22px}
+.ask .label{color:#fff}
+.ask ul{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.ask li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.35}
+.ask svg{color:var(--red-l);margin-top:3px}
+.team{position:absolute;left:120px;right:120px;bottom:44px;display:grid;grid-template-columns:140px repeat(4,1fr);gap:14px;align-items:center}
+.team .label{color:#fff}
+.team>div{border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:12px 16px}
+.team b{display:block;font-size:17px;font-weight:600}
+.team small{display:block;margin-top:3px;font-size:14.5px;color:var(--sub)}
 
 /* ---------- story: personas ---------- */
 .ava{width:var(--a,64px);height:var(--a,64px);border-radius:50%;display:grid;place-items:center;font:600 calc(var(--a,64px) * .44)/1 var(--serif);color:#fff;flex:none}
@@ -353,14 +339,14 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .home{flex:1;background:var(--mist);padding:18px 14px 10px;display:flex;flex-direction:column;gap:9px}
 .home h5{font:500 21px/1.18 var(--serif);margin-bottom:4px}
 .home h5 em{font-style:italic;color:var(--red)}
-.hc{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.hc{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:11px 13px;font-size:15px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
 .hc svg{color:var(--green);font-size:17px}
-.hd{margin-top:auto;font-size:11px;line-height:1.35;color:var(--muted);text-align:center}
+.hd{margin-top:auto;font-size:12.5px;line-height:1.35;color:var(--muted);text-align:center}
 .jobs6{position:absolute;left:490px;right:120px;top:322px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .jb{background:#fff;border-radius:24px;padding:20px 22px 18px;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,46,25,.35);display:flex;flex-direction:column;min-height:262px}
 .jb .fh .ico{background:var(--mint-2);color:var(--green)}
 .jb .fh small{color:var(--green)}
-.jb .pt{margin-left:auto;font:700 11px/1 var(--sans);letter-spacing:.06em;color:var(--red);background:var(--rose);border-radius:999px;padding:6px 10px}
+.jb .pt{margin-left:auto;font:700 12.5px/1 var(--sans);letter-spacing:.06em;color:var(--red);background:var(--rose);border-radius:999px;padding:6px 10px}
 .jb h3{margin-top:14px;font:500 25px/1.15 var(--serif)}
 .jb p{margin-top:8px;font-size:16px;line-height:1.45;color:var(--muted)}
 .jb q{margin-top:auto;display:block;border-radius:12px;background:var(--mist);padding:10px 13px;font:italic 400 16px/1.35 var(--serif);color:var(--text)}
@@ -372,14 +358,6 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .facts{position:absolute;left:490px;right:120px;bottom:52px;border-radius:20px;background:var(--green);color:#fff;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:500}
 .facts span{display:flex;align-items:center;gap:10px}
 .facts svg{font-size:22px;color:#fff}
-
-/* ---------- S4 guide ---------- */
-.guide-head{position:absolute;left:120px;top:128px}
-.guide-head .label{color:var(--red)}
-.guide-head .lg{display:flex;align-items:baseline;gap:26px;margin-top:8px}
-.guide-head .wm{font-size:150px}
-.guide-head .ar{font-size:54px;color:var(--muted)}
-.guide-title{position:absolute;left:960px;right:120px;top:150px;font-size:54px!important}
 
 /* ---------- S5 plan ---------- */
 .plan{position:absolute;left:120px;right:120px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -394,31 +372,31 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .ptags span{border-radius:999px;background:var(--mint-2);color:var(--green);font-size:14.5px;font-weight:600;padding:7px 12px}
 .pc:nth-child(3) .ptags span{background:var(--rose);color:#A50C28}
 .answer.mid{padding:18px 20px;border-radius:18px}
-.answer.mid .a-head{font-size:11px}
+.answer.mid .a-head{font-size:12px}
 .answer.mid .a-text{font-size:16.5px;margin-top:10px}
-.answer.mid .cite{font-size:13px;padding:9px 11px;margin-top:12px;border-radius:11px;gap:8px}
+.answer.mid .cite{font-size:14.5px;padding:9px 11px;margin-top:12px;border-radius:11px;gap:8px}
 .answer.mid .cite .n{width:20px;height:20px;font-size:11px;line-height:20px;border-radius:6px}
-.answer.mid .cite .lk{font-size:12px}
-.answer.mid .conf{font-size:13px;margin-top:10px}
+.answer.mid .cite .lk{font-size:13.5px}
+.answer.mid .conf{font-size:14.5px;margin-top:10px}
 .answer.mid .bars i{width:20px;height:6px}
 .fm{background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:14px 18px 6px}
-.fm h5{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fm h5{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .fm h5 span{color:var(--muted);letter-spacing:.06em}
 .fr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .fr:last-child{border-bottom:0}
-.fr small{grid-column:1/-1;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.fr small{grid-column:1/-1;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .fr b{font-size:17px;font-weight:600}
-.srcp{font-size:12px;font-weight:600;color:var(--green);background:var(--mint-2);border-radius:7px;padding:4px 8px;white-space:nowrap}
+.srcp{font-size:13.5px;font-weight:600;color:var(--green);background:var(--mint-2);border-radius:7px;padding:4px 8px;white-space:nowrap}
 .srcp.chk{color:var(--red);background:var(--rose)}
 .missing{display:flex;align-items:center;gap:10px;border-radius:12px;background:var(--rose);color:#8E0B24;font-size:14.5px;font-weight:500;padding:10px 13px}
 .missing svg{color:var(--red);font-size:18px}
 .lw{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 0 0 1px var(--line)}
 .lw.sel{box-shadow:0 0 0 2px var(--green),0 14px 30px -18px rgba(0,98,51,.5)}
-.lw b{display:block;font-size:16px;font-weight:600}
-.lw small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.lw b{display:block;font-size:17px;font-weight:600}
+.lw small{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
 .lw .pill{margin-left:auto}
 .cbtn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:16px;padding:13px;margin-top:4px}
-.fict{font-size:12px;color:var(--muted);text-align:center}
+.fict{font-size:13.5px;color:var(--muted);text-align:center}
 .reflex{position:absolute;left:120px;right:120px;bottom:52px;border-radius:24px;background:linear-gradient(160deg,var(--green-2),var(--deep));color:#fff;padding:22px 30px;display:flex;align-items:center;justify-content:center;gap:0;font:400 36px/1.2 var(--serif);letter-spacing:-.01em}
 .reflex .wm{font-size:38px}
 .reflex .d3{color:var(--red-l)}
@@ -431,13 +409,13 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .nxt.go{background:var(--mint-2);color:var(--green)}
 .ph-lg .bubble{font-size:16px!important}
 .ph-lg .answer.compact{padding:18px 16px}
-.ph-lg .answer.compact .a-head{font-size:11px}
+.ph-lg .answer.compact .a-head{font-size:12px}
 .ph-lg .stp{margin-top:12px;gap:9px}
 .ph-lg .stp li{font-size:15px}
 .ph-lg .stp li span{width:21px;height:21px;font-size:11.5px;line-height:21px}
-.ph-lg .answer.compact .cite{font-size:12.5px;margin-top:13px}
-.ph-lg .answer.compact .conf{font-size:12.5px;margin-top:11px}
-.ph-lg .answer.compact .nxt{font-size:13px;margin-top:11px}
+.ph-lg .answer.compact .cite{font-size:13.5px;margin-top:13px}
+.ph-lg .answer.compact .conf{font-size:13.5px;margin-top:11px}
+.ph-lg .answer.compact .nxt{font-size:14px;margin-top:11px}
 .duo{position:absolute;left:500px;right:120px;top:322px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .duo .pc-h .num svg{font-size:22px}
 .duo .pc:nth-child(2) .num{background:var(--red)}
@@ -454,7 +432,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .ck small{font-size:13.5px;color:var(--muted)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .ba>div{border-radius:14px;padding:12px 14px}
-.ba small{display:block;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.ba small{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .ba b{display:block;margin-top:7px;font:500 21px/1.15 var(--serif)}
 .ba .was{background:var(--rose);color:#8E0B24}
 .ba .was b{text-decoration:line-through;text-decoration-color:rgba(210,16,52,.6)}
@@ -477,38 +455,40 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 /* ---------- S7 web pipeline ---------- */
 .pipe{position:absolute;left:120px;right:120px;top:278px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
 .stg{position:relative;background:#fff;border-radius:24px;padding:22px 22px 20px;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,46,25,.35)}
-.stg .sar{position:absolute;left:-40px;top:161px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 0 0 5px var(--mist);z-index:1}
+.stg .sar{position:absolute;left:-40px;top:170px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 0 0 5px var(--mist);z-index:1}
 .stg-h{display:flex;align-items:center;gap:12px}
 .stg-h .num{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:500 19px var(--serif);flex:none}
 .stg:last-child .num{background:var(--red)}
-.stg-h small{display:block;font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.stg-h small{display:block;font:700 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .stg-h h3{margin-top:5px;font:500 24px/1.1 var(--serif)}
-.mini{margin-top:16px;height:196px;border-radius:16px;background:var(--mist);padding:14px;display:flex;flex-direction:column;gap:8px}
+.mini{margin-top:16px;height:214px;border-radius:16px;background:var(--mist);padding:14px;display:flex;flex-direction:column;gap:8px}
 .stg>p{margin-top:14px;font-size:16px;line-height:1.45;color:var(--muted)}
-.stg .lrow{font-size:12px;padding:9px 11px}
+.stg .lrow{font-size:13.5px;padding:9px 11px}
+.stg .lrow small{font-size:12.5px}
+.stg .pill,.stg .consent{font-size:12px}
 .stg .lrow.dim{opacity:.55}
 .acts{display:flex;gap:8px;margin-top:auto}
-.acts span{flex:1;text-align:center;border-radius:9px;padding:8px;font-size:13px;font-weight:600}
+.acts span{flex:1;text-align:center;border-radius:9px;padding:8px;font-size:14.5px;font-weight:600}
 .acts .ok{background:var(--green);color:#fff}
 .acts .ok.red{background:var(--red)}
 .acts .ko{background:#fff;color:var(--muted);box-shadow:0 0 0 1px var(--line)}
-.tabs{display:flex;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabs{display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
 .tabs span{padding:5px 9px;border-radius:7px}
 .tabs .on{background:#fff;color:var(--text);box-shadow:0 0 0 1px var(--line)}
-.art{display:flex;align-items:center;gap:9px;background:#fff;border-radius:10px;padding:9px 10px;font-size:13px;box-shadow:0 0 0 1px var(--line)}
+.art{display:flex;align-items:center;gap:9px;background:#fff;border-radius:10px;padding:9px 10px;font-size:14.5px;box-shadow:0 0 0 1px var(--line)}
 .art .n{width:20px;height:20px;border-radius:6px;background:var(--green);color:#fff;font:700 11px/20px var(--sans);text-align:center;flex:none}
 .art b{font-weight:600}
-.art .lk{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--green);font-weight:600;font-size:11.5px}
+.art .lk{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--green);font-weight:600;font-size:13px}
 .doc{flex:1;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:8px}
-.doc h6{font:500 15px var(--serif);display:flex;justify-content:space-between;align-items:center}
-.doc h6 span{font:700 10.5px var(--sans);color:var(--red);background:var(--rose);border-radius:6px;padding:3px 7px}
+.doc h6{font:500 17px var(--serif);display:flex;justify-content:space-between;align-items:center}
+.doc h6 span{font:700 12px var(--sans);color:var(--red);background:var(--rose);border-radius:6px;padding:3px 7px}
 .doc>i{display:block;height:6px;border-radius:3px;background:#E4EAE6}
 .doc>i.ed{position:relative;background:var(--mint)}
 .doc>i.ed::after{content:"";position:absolute;right:-5px;top:-5px;width:2px;height:16px;background:var(--red);animation:blink 1s infinite}
 .doc .cites{display:flex;gap:6px;margin-top:2px}
-.doc .cites .pill{font-size:10px;padding:2px 7px}
+.doc .cites .pill{font-size:12px;padding:3px 8px}
 .tbar{display:flex;gap:5px}
-.tbar span{width:22px;height:22px;border-radius:6px;background:var(--mist);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.tbar span{width:24px;height:24px;border-radius:6px;background:var(--mist);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
 .t-light .brief{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,46,25,.4)}
 .t-light .btext h3 em{color:var(--red);background:none}
 .t-light .tags span{border-color:rgba(0,98,51,.28);color:var(--green);background:#fff}
@@ -518,10 +498,10 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .fc{border-radius:24px;padding:22px 24px 20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
 .fh{display:flex;align-items:center;gap:12px}
 .fh .ico{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:22px;flex:none}
-.fh small{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.fh small{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
 .fc h3{margin-top:16px;font:500 27px/1.15 var(--serif)}
 .fc p{margin-top:8px;font-size:17px;line-height:1.45;color:var(--sub)}
-.fc .was,.fc .plus{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;line-height:1.3}
+.fc .was,.fc .plus{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:500;line-height:1.3}
 .fc .was{color:#FFC9D2}
 .fc .was svg{color:var(--red-l)}
 .fc .plus{color:var(--mint)}
@@ -831,11 +811,11 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
       <div class="step last"><div class="node pop" style="--d:17">6</div><h4 class="r" style="--d:18">Karim reçoit</h4><p class="r" style="--d:18">Le brief arrive dans son appli web.</p></div>
     </div>
     <div class="laptop" style="right:0;top:40px;width:270px">
-      <div class="lscreen" style="padding:7px;border-radius:12px 12px 4px 4px"><div class="lview" style="height:160px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff">
-        <div style="font:500 14px var(--serif);display:flex;justify-content:space-between;align-items:center">Demandes <span class="pill no" style="font-size:9px;padding:2px 6px">1 nouvelle</span></div>
-        <div class="lrow" style="font-size:10.5px;padding:7px 9px;box-shadow:0 0 0 2px var(--green)"><b>Licenciement sans préavis</b><span class="pill" style="font-size:8.5px;padding:2px 5px">Avocat</span><small style="font-size:9px">Blida · Droit du travail</small><span class="consent" style="font-size:8.5px">✓ Consentement</span></div>
-        <div style="height:6px;width:86%;border-radius:3px;background:#E4EAE6"></div>
-        <div style="height:6px;width:70%;border-radius:3px;background:#E4EAE6"></div>
+      <div class="lscreen" style="padding:7px;border-radius:12px 12px 4px 4px"><div class="lview" style="height:160px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;background:#fff">
+        <div style="font:500 18px var(--serif);display:flex;justify-content:space-between;align-items:center">Demandes <span class="pill no" style="font-size:11.5px">1 nouvelle</span></div>
+        <div style="border-radius:10px;box-shadow:0 0 0 2px var(--green);padding:10px 12px;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center">Licenciement <span class="pill" style="font-size:11.5px;white-space:nowrap">✓ Accord</span></div>
+        <div style="height:8px;width:86%;border-radius:4px;background:#E4EAE6"></div>
+        <div style="height:8px;width:64%;border-radius:4px;background:#E4EAE6"></div>
       </div></div>
       <div class="lbase" style="height:10px;margin:0 -18px"></div>
     </div>
@@ -984,77 +964,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 8 · LE GUIDE (Acte II) ============ -->
-<section class="slide t-light" data-notes="Récapitulons. Tajma3t est un guide, pas un héros : les héros, ce sont Yasmine et Karim. Un seul écosystème : une appli mobile pour le citoyen, une appli web pour le professionnel, et au milieu une IA qui ne parle qu'à partir des textes officiels. Chacun trouve ce qu'il cherche, sans changer d'application.">
-  <div class="orb" style="--x:420px;--y:180px;--w:1100px;--c:rgba(0,98,51,.11)"></div>
-  <div class="orb2" style="--x:1380px;--y:560px;--w:820px;--c:rgba(210,16,52,.08)"></div>
-  <svg class="star" style="--x:620px;--y:300px;--w:680px;--r:60deg"><use href="#star"/></svg>
-  <div class="top"><span></span><span class="kicker"><b>07</b>Acte II · Le guide</span></div>
-
-  <div class="guide-head">
-    <span class="label r" style="--d:0">Un seul guide</span>
-    <div class="lg"><span class="wm vt-logo" data-app-name></span><span class="ar r" lang="ar" dir="rtl" style="--d:2">تجماعت</span></div>
-  </div>
-  <h2 class="h guide-title r" style="--d:2">Un seul écosystème, construit autour <em>du client et du professionnel.</em></h2>
-
-  <div class="eco" style="top:390px">
-    <svg class="links" viewBox="0 0 1680 520" preserveAspectRatio="none">
-      <path id="l1" d="M330 230 C 480 230, 520 230, 670 230"/>
-      <path id="l2" d="M1010 230 C 1060 230, 1050 230, 1080 230"/>
-      <circle r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-      <circle r="6"><animateMotion dur="1.4s" begin=".8s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-    </svg>
-
-    <div class="phone" style="left:70px;top:0;width:250px;height:470px;border-radius:44px;padding:10px">
-      <div class="screen" style="border-radius:35px">
-        <div class="sh" style="padding:42px 14px 10px;gap:8px"><div class="av" style="width:28px;height:28px;font-size:13px">T</div><div><b style="font-size:13px">Assistant</b><small style="font-size:10px">Sources officielles</small></div></div>
-        <div class="chat" style="padding:12px 10px;justify-content:flex-start">
-          <div class="answer compact">
-            <div class="a-head"><span class="dot"></span>Lois &amp; droits</div>
-            <div class="a-text">Un licenciement qui ignore la procédure de la loi 90-11 peut être contesté.<sup>1</sup></div>
-            <div class="cite"><span class="n">1</span><span class="src"><b>Loi 90-11</b> · Art. 73</span></div>
-            <div class="conf">Confiance <span class="bars"><i class="on"></i><i class="on"></i><i></i></span><b>Moyenne</b></div>
-            <div class="nxt">→ 3 avocats près de Blida</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="cap r" style="left:0;top:486px;width:390px;--d:4"><b>Pour Yasmine</b><small>Appli mobile · gratuite au départ</small></div>
-
-    <div class="core">
-      <div class="ring"></div><div class="ring r2"></div>
-      <div class="disk"><div><b>IA sourcée</b><small>AR · FR</small></div></div>
-      <span class="route pop" style="left:50%;top:0;--d:5">Démarche</span>
-      <span class="route pop" style="left:100%;top:50%;--d:6">Info juridique</span>
-      <span class="route pop" style="left:50%;top:100%;--d:7">Document</span>
-      <span class="route esc pop" style="left:0;top:50%;--d:8">Vers un pro</span>
-    </div>
-    <div class="cap r" style="left:590px;top:486px;width:500px;--d:5"><b>Une seule IA</b><small>Textes officiels · sourcé ou silencieux</small></div>
-
-    <div class="laptop" style="left:1080px;top:30px;width:600px">
-      <div class="lscreen"><div class="lview" style="height:350px;grid-template-columns:140px 1fr">
-        <div class="lside"><span class="wm" data-app-name></span><span class="on">Demandes <em>3</em></span><span>Dossiers</span><span>Assistant</span><span>Pièces</span><span>Textes officiels</span></div>
-        <div class="lmain">
-          <h4>Demandes <small>3 nouvelles</small></h4>
-          <div class="lrow r" style="--d:6"><b>Licenciement sans préavis</b><span class="pill">Avocat</span><small>Blida · Droit du travail</small><span class="consent">✓ Consentement</span></div>
-          <div class="lrow r" style="--d:7"><b>Achat d'un appartement</b><span class="pill no">Notaire</span><small>Alger · Immobilier</small><span class="consent">✓ Consentement</span></div>
-          <div class="lrow r" style="--d:8"><b>Salaires impayés</b><span class="pill">Avocat</span><small>Oran · Droit du travail</small><span class="consent">✓ Consentement</span></div>
-        </div>
-      </div></div>
-      <div class="lbase"></div>
-    </div>
-    <div class="cap r" style="left:1130px;top:486px;width:500px;--d:6"><b>Pour Maître Karim</b><small>Appli web · abonnement Pro</small></div>
-  </div>
-
-  <div class="pro-strip r" style="--d:9;bottom:46px"><svg class="i"><use href="#i-users"/></svg><span><b>Chacun trouve ce qu'il cherche</b> : le citoyen comprend et agit, le professionnel reçoit et traite. Sans changer d'application.</span></div>
-</section>
-
-<!-- ============ 9 · CONFIANCE (Acte II) ============ -->
+<!-- ============ 8 · CONFIANCE (Acte II) ============ -->
 <section class="slide t-ink s7" data-notes="Pourquoi nous faire confiance ? Notre règle : sourcé ou silencieux. Chaque réponse montre son texte, son article, sa date, son lien et un niveau de confiance. Si la source est faible, nous le disons et passons la main à un professionnel. Sur scène, nous poserons exprès une question hors sujet : vous la verrez refusée.">
   <div class="orb" style="--x:-240px;--y:280px;--w:1150px;--c:rgba(0,140,72,.30)"></div>
   <div class="orb2" style="--x:1300px;--y:-320px;--w:900px;--c:rgba(210,16,52,.16)"></div>
   <svg class="star" style="--x:1480px;--y:640px;--w:620px;--r:135deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>08</b>Acte II · Confiance</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>07</b>Acte II · Confiance</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0">Sourcé <em>ou silencieux.</em></h2>
@@ -1084,12 +999,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 10 · NOTRE DIFFÉRENCE (Acte II) ============ -->
+<!-- ============ 9 · NOTRE DIFFÉRENCE (Acte II) ============ -->
 <section class="slide t-light" data-notes="Pourquoi nous, et pas les autres ? Soyons justes : les questions-réponses juridiques sourcées existent et sont bonnes. C'est notre socle, pas notre avantage. Les chatbots devinent ; les annuaires listent des noms. Personne d'autre ne réunit le citoyen et le professionnel dans un même écosystème, d'une réponse citée jusqu'à un brief consenti dans la boîte de l'avocat.">
   <div class="orb" style="--x:1260px;--y:300px;--w:1000px;--c:rgba(0,98,51,.10)"></div>
   <div class="orb2" style="--x:-260px;--y:700px;--w:720px;--c:rgba(210,16,52,.08)"></div>
   <svg class="star" style="--x:-220px;--y:-220px;--w:560px;--r:112deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>09</b>Acte II · Notre différence</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>08</b>Acte II · Notre différence</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0;font-size:64px">Les autres répondent à la question.<br><em>Nous la menons jusqu'à l'action.</em></h2>
@@ -1111,20 +1026,20 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 11 · LE NOUVEAU MONDE (Acte III) ============ -->
-<section class="slide t-light" style="background:var(--mist)" data-notes="Le nouveau monde. Yasmine comprend ses droits en deux minutes, son dossier est juste du premier coup, elle choisit le bon avocat. Karim reçoit des clients prêts et rédige en quelques secondes. Et l'Algérie gagne un droit utilisable, pas seulement publié : moins de pénalités payées par ignorance, moins de files aux guichets. Gratuit pour les citoyens au départ, abonnement pour les professionnels.">
+<!-- ============ 10 · LE NOUVEAU MONDE (Acte III) ============ -->
+<section class="slide t-light" style="background:var(--mist)" data-notes="Le nouveau monde. Yasmine comprend ses droits en deux minutes, son dossier est juste du premier coup, elle choisit le bon avocat. Karim reçoit des clients prêts et rédige en quelques secondes. Et l'Algérie gagne un droit utilisable, pas seulement publié : moins de pénalités payées par ignorance, moins de files aux guichets. Gratuit pour les citoyens au départ, abonnement pour les professionnels, et pas de commission par client tant que les règles du barreau ne sont pas vérifiées. Le terrain est prêt : 37,8 millions d'Algériens utilisent internet, et sur notre site en ligne, la mise en demeure de Yasmine est rédigée en 13,7 secondes.">
   <div class="orb" style="--x:1080px;--y:-260px;--w:1150px;--c:rgba(0,98,51,.11)"></div>
   <div class="orb2" style="--x:-240px;--y:700px;--w:820px;--c:rgba(210,16,52,.08)"></div>
   <svg class="star" style="--x:-150px;--y:-150px;--w:440px;--r:160deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>10</b>Acte III · Le nouveau monde</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>09</b>Acte III · Le nouveau monde</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0">Le nouveau monde :<br><em>chacun y gagne.</em></h2>
   </div>
   <div class="stats">
-    <div class="stat r" style="--d:2"><b data-count="47" data-suffix="M">47M</b><span>d'Algériens pour qui la loi est écrite</span></div>
+    <div class="stat r" style="--d:2"><b data-count="37.8" data-suffix="M">37,8M</b><span>d'internautes en Algérie<small>Kepios, oct. 2025 · DataReportal</small></span></div>
     <div class="stat r" style="--d:3"><b data-count="2">2</b><span>langues au lancement : arabe et français</span></div>
-    <div class="stat r" style="--d:4"><b data-count="1">1</b><span>écosystème, de la question à l'action</span></div>
+    <div class="stat r" style="--d:4"><b data-count="13.7" data-suffix=" s">13,7 s</b><span>pour une mise en demeure, mesuré sur notre site en ligne</span></div>
   </div>
 
   <div class="impact">
@@ -1156,30 +1071,48 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
     <div class="r" style="--d:8;background:#fff"><b>Gratuit</b>Démarches, lois, trouver un professionnel</div>
     <div class="r" style="--d:9;background:#fff"><b>Premium</b>Plus de revues et formulaires, portefeuille de documents</div>
     <div class="r" style="--d:10"><b>Pro</b>Boîte de briefs + assistants IA, abonnement mensuel</div>
+    <p class="rule r" style="--d:11"><svg class="i"><use href="#i-shield"/></svg>Pas de commission par client tant que les règles du barreau sur la publicité et l'apport d'affaires ne sont pas vérifiées.</p>
   </div>
 </section>
 
-<!-- ============ 12 · LA SUITE (Acte III) ============ -->
-<section class="slide t-dark" data-notes="Revenez à la phrase du début. On nous dit : nul n'est censé ignorer la loi. Nous disons : nul ne devrait payer le prix de l'ignorer. Tajmaât, c'est l'assemblée où la communauté se réunit pour régler ses affaires. Nous l'apportons sur chaque téléphone en Algérie. Place à la démo : Yasmine, le S12, le licenciement, Maître Karim.">
+<!-- ============ 11 · LA SUITE (Acte III) ============ -->
+<section class="slide t-dark" data-notes="Revenez à la phrase du début. On nous dit : nul n'est censé ignorer la loi. Nous disons : nul ne devrait payer le prix de l'ignorer. Tajmaât, c'est l'assemblée où la communauté se réunit pour régler ses affaires. Nous l'apportons sur chaque téléphone en Algérie. Où en sommes-nous ? L'appli web des professionnels est déjà en ligne ; l'appli mobile et le corpus vérifié sont en cours. Ce que nous demandons : un barreau et une chambre des notaires pour un pilote à Blida, un accès aux pages officielles des démarches tenues à jour, et des professionnels pour tester dès maintenant. Place à la démo : Yasmine, le S12, le licenciement, Maître Karim.">
   <div class="orb" style="--x:950px;--y:-60px;--w:1350px;--c:rgba(60,210,135,.30)"></div>
   <div class="orb2" style="--x:-260px;--y:620px;--w:900px;--c:rgba(210,16,52,.24)"></div>
   <svg class="star" style="--x:1250px;--y:260px;--w:900px;--r:180deg"><use href="#star"/></svg>
-  <div class="top"><span></span><span class="kicker"><b>11</b>Acte III · La suite</span></div>
+  <div class="top"><span></span><span class="kicker"><b>10</b>Acte III · La suite</span></div>
 
   <div class="road">
-    <div class="label r" style="--d:0;color:#fff">Feuille de route</div>
+    <div class="label r" style="--d:0;color:#fff">Où nous en sommes</div>
     <div class="rl">
-      <div class="rv now r" style="--d:1"><small>v1 · Maintenant</small><h3>Citoyens et professionnels réunis</h3><p>Assistant mobile, formulaires, mise en relation et transmission du brief. Avocats et notaires sur le web.</p></div>
-      <div class="rv r" style="--d:3"><small>v2 · Ensuite</small><h3>Plus de métiers, plus de voix</h3><p>Huissiers et autres professions juridiques. Saisie vocale en darija. Notes et avis.</p></div>
-      <div class="rv r" style="--d:5"><small>v3 · Puis</small><h3>Les entreprises</h3><p>Démarches récurrentes, alertes à chaque nouveau Journal officiel qui les concerne, comptes d'équipe.</p></div>
+      <div class="rv done r" style="--d:1"><small>Déjà en ligne</small><h3>L'appli web des professionnels</h3><p>Boîte de briefs, dossier et articles cités, mise en demeure en 13,7 s, question hors sujet refusée.</p></div>
+      <div class="rv now r" style="--d:2"><small>v1 · En cours</small><h3>L'appli mobile et le corpus</h3><p>Assistant, formulaires, mise en relation, brief. Textes officiels vérifiés sur joradp.dz.</p></div>
+      <div class="rv r" style="--d:3"><small>v2 · Ensuite</small><h3>Plus de métiers, plus de voix</h3><p>Huissiers et autres professions juridiques, darija à la voix, notes et avis.</p></div>
+      <div class="rv r" style="--d:4"><small>v3 · Puis</small><h3>Les entreprises</h3><p>Démarches récurrentes, alertes à chaque Journal officiel qui les concerne, comptes d'équipe.</p></div>
     </div>
   </div>
 
   <div class="close">
     <div class="hl2"><span class="wm vt-logo" data-app-name></span><span class="ar r" lang="ar" dir="rtl" style="--d:2">تجماعت</span></div>
     <h2 class="r" style="--d:3">Nul ne devrait payer<br>le prix <em>d'ignorer la loi.</em></h2>
-    <p class="meaning r" style="--d:5"><b>Tajmaât</b> : l'assemblée traditionnelle où une communauté se réunit pour régler ses affaires. Nous l'apportons sur chaque téléphone en Algérie.</p>
-    <div class="cta r" style="--d:7"><span class="btn red">Démo en direct <svg class="i"><use href="#i-arrow"/></svg></span><span class="btn ghost">Merci · <span class="ar" lang="ar">شكرا</span> · Tanemmirt</span></div>
+    <p class="meaning r" style="--d:4"><b>Tajmaât</b> : l'assemblée traditionnelle où une communauté se réunit pour régler ses affaires. Nous l'apportons sur chaque téléphone en Algérie.</p>
+    <div class="ask r" style="--d:5">
+      <span class="label">Notre demande</span>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg>Un barreau et une chambre des notaires pour un pilote à Blida</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Un accès aux pages officielles des démarches, tenues à jour</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Des avocats et des notaires pour tester l'appli web dès maintenant</li>
+      </ul>
+    </div>
+    <div class="cta r" style="--d:6"><span class="btn red">Démo en direct <svg class="i"><use href="#i-arrow"/></svg></span><span class="btn ghost">Merci · <span class="ar" lang="ar">شكرا</span> · Tanemmirt</span></div>
+  </div>
+
+  <div class="team r" style="--d:7">
+    <span class="label">L'équipe</span>
+    <div><b>Corpus &amp; IA</b><small>Sources, recherche, citations, refus</small></div>
+    <div><b>Appli mobile</b><small>Assistant, formulaires, mise en relation</small></div>
+    <div><b>Appli web</b><small>Briefs, dossiers, rédaction</small></div>
+    <div><b>Pitch &amp; démo</b><small>Récit, profils fictifs, répétition</small></div>
   </div>
 </section>
 
@@ -1188,7 +1121,7 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
 <div class="progress" id="progress"></div>
 <nav class="hud" aria-label="Navigation des diapositives">
   <button id="prev" aria-label="Diapositive précédente"><svg class="i"><use href="#i-left"/></svg></button>
-  <span class="cnt" id="cnt">1 / 12</span>
+  <span class="cnt" id="cnt">1 / 11</span>
   <button id="next" aria-label="Diapositive suivante"><svg class="i"><use href="#i-right"/></svg></button>
   <button id="fs" aria-label="Plein écran" title="Plein écran (F)">⛶</button>
 </nav>
@@ -1231,14 +1164,16 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   function countUp(slide) {
     slide.querySelectorAll('[data-count]').forEach(el => {
       const end = +el.dataset.count, suf = el.dataset.suffix || '';
-      if (reduce) { el.textContent = end + suf; return; }
+      const dec = (el.dataset.count.split('.')[1] || '').length;
+      const fmt = v => v.toFixed(dec).replace('.', ',') + suf;
+      if (reduce) { el.textContent = fmt(end); return; }
       const t0 = performance.now() + 500, dur = 1400;
       const tick = now => {
         const k = Math.min(1, Math.max(0, (now - t0) / dur));
-        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf;
+        el.textContent = fmt(end * (1 - Math.pow(1 - k, 3)));
         if (k < 1) requestAnimationFrame(tick);
       };
-      el.textContent = '0' + suf;
+      el.textContent = fmt(0);
       requestAnimationFrame(tick);
     });
   }
