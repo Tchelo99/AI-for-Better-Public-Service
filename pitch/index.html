@@ -505,6 +505,27 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .t-light .btext h3 em{color:var(--red);background:none}
 .t-light .tags span{border-color:rgba(0,98,51,.28);color:var(--green);background:#fff}
 
+/* ---------- S7 web features ---------- */
+.gap.met{border-top-style:solid;border-color:rgba(255,255,255,.6)}
+.gap.met .xx{background:#fff;color:var(--green);animation:none;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.gap.met small{color:var(--mint)}
+.feats{position:absolute;left:120px;right:120px;top:345px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(270px,auto);gap:22px}
+.fc{border-radius:24px;padding:22px 24px 20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.fh{display:flex;align-items:center;gap:12px}
+.fh .ico{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:22px;flex:none}
+.fh small{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.fc h3{margin-top:16px;font:500 27px/1.15 var(--serif)}
+.fc p{margin-top:8px;font-size:17px;line-height:1.45;color:var(--sub)}
+.fc .was,.fc .plus{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;line-height:1.3}
+.fc .was{color:#FFC9D2}
+.fc .was svg{color:var(--red-l)}
+.fc .plus{color:var(--mint)}
+.fc.promise{background:#fff;color:var(--text);border:0;border-bottom:6px solid var(--red);justify-content:center}
+.fc.promise .lbl{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.fc.promise h3{margin-top:14px;font-size:29px}
+.fc.promise h3 em{font-style:italic;color:var(--red)}
+.fc.promise p{color:var(--muted)}
+
 /* ---------- S9 new world ---------- */
 .ic .ava{border-radius:16px}
 
@@ -660,118 +681,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 3 · MAÎTRE KARIM (Acte I) ============ -->
-<section class="slide t-light" data-notes="De l'autre côté du bureau : Maître Karim, avocat à Blida, un personnage fictif. Ses clients arrivent trop tard, avec des dossiers incomplets. Sa première heure sert à reconstituer les faits. Ses outils : WhatsApp, Excel, un agenda papier, des modèles Word. Aucun logiciel pensé pour sa pratique. Yasmine cherche un avocat, Karim cherche des clients prêts. Ils ne se trouvent pas.">
-  <div class="orb" style="--x:980px;--y:260px;--w:1250px;--c:rgba(0,98,51,.10)"></div>
-  <div class="orb2" style="--x:-320px;--y:-240px;--w:820px;--c:rgba(210,16,52,.08)"></div>
-  <svg class="star" style="--x:1560px;--y:-210px;--w:540px;--r:45deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>02</b>Acte I · Maître Karim</span></div>
-
-  <div class="body">
-    <h2 class="h r" style="--d:0;font-size:70px">Maître Karim.<br><em>De l'autre côté du bureau.</em></h2>
-  </div>
-
-  <div class="day">
-    <div class="persona r" style="--d:1"><div class="ava k">K</div><div><b>Maître Karim</b><small>Avocat à Blida · personnage fictif</small></div></div>
-    <ul class="xl">
-      <li class="r" style="--d:2"><svg class="i"><use href="#i-x"/></svg>Des clients qui arrivent trop tard, quand le problème a grossi</li>
-      <li class="r" style="--d:3"><svg class="i"><use href="#i-x"/></svg>Des dossiers incomplets, des pièces qui manquent</li>
-      <li class="r" style="--d:4"><svg class="i"><use href="#i-x"/></svg>La première heure passée à reconstituer les faits</li>
-      <li class="r" style="--d:5"><svg class="i"><use href="#i-x"/></svg>Les mêmes courriers, rédigés à la main, encore et encore</li>
-    </ul>
-  </div>
-
-  <div class="tools">
-    <span class="label r" style="--d:2">Ses outils aujourd'hui</span>
-    <div class="tool pop" style="--x:0px;--y:10px;--r:-4deg;--d:3"><div style="--t:6s"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</div></div>
-    <div class="tool pop" style="--x:440px;--y:0px;--r:3deg;--d:4"><div style="--t:7s;--fx:-6px"><svg class="i"><use href="#i-grid"/></svg>Excel</div></div>
-    <div class="tool pop" style="--x:0px;--y:190px;--r:-2deg;--d:5"><div style="--t:5.5s"><svg class="i"><use href="#i-phone"/></svg>Appels &amp; SMS</div></div>
-    <div class="tool pop" style="--x:610px;--y:180px;--r:-3deg;--d:6"><div style="--t:6.4s;--fy:8px"><svg class="i"><use href="#i-file"/></svg>Modèles Word</div></div>
-    <div class="tool pop" style="--x:60px;--y:340px;--r:3deg;--d:7"><div style="--t:5.8s"><svg class="i"><use href="#i-cal"/></svg>Agenda papier</div></div>
-    <div class="tool pop" style="--x:450px;--y:345px;--r:-2deg;--d:8"><div style="--t:6.8s;--fx:6px"><svg class="i"><use href="#i-folder"/></svg>Classeurs papier</div></div>
-    <div class="nosoft pop" style="--d:10">Aucun logiciel pensé pour la pratique algérienne.</div>
-  </div>
-
-  <div class="miss r" style="--d:9">
-    <div class="ava y vt-y" style="--a:60px">Y</div>
-    <span class="t">Yasmine cherche un avocat.</span>
-    <div class="gap"><span class="xx"><svg class="i"><use href="#i-x"/></svg></span><small>Ils ne se trouvent pas.</small></div>
-    <span class="t">Karim cherche des clients prêts.</span>
-    <div class="ava k vt-k" style="--a:60px">K</div>
-  </div>
-</section>
-
-<!-- ============ 4 · LE GUIDE (Acte II) ============ -->
-<section class="slide t-light" style="background:var(--mist)" data-notes="C'est là qu'arrive Tajma3t. Un guide, pas un héros : les héros, ce sont Yasmine et Karim. Un seul écosystème : une appli mobile pour le citoyen, une appli web pour le professionnel, et au milieu une IA qui ne parle qu'à partir des textes officiels. Chacun trouve ce qu'il cherche, sans changer d'application.">
-  <div class="orb" style="--x:420px;--y:180px;--w:1100px;--c:rgba(0,98,51,.11)"></div>
-  <div class="orb2" style="--x:1380px;--y:560px;--w:820px;--c:rgba(210,16,52,.08)"></div>
-  <svg class="star" style="--x:620px;--y:300px;--w:680px;--r:60deg"><use href="#star"/></svg>
-  <div class="top"><span></span><span class="kicker"><b>03</b>Acte II · Le guide</span></div>
-
-  <div class="guide-head">
-    <span class="label r" style="--d:0">Voici le guide</span>
-    <div class="lg"><span class="wm vt-logo" data-app-name></span><span class="ar r" lang="ar" dir="rtl" style="--d:2">تجماعت</span></div>
-  </div>
-  <h2 class="h guide-title r" style="--d:2">Un seul écosystème, construit autour <em>du client et du professionnel.</em></h2>
-
-  <div class="eco" style="top:390px">
-    <svg class="links" viewBox="0 0 1680 520" preserveAspectRatio="none">
-      <path id="l1" d="M330 230 C 480 230, 520 230, 670 230"/>
-      <path id="l2" d="M1010 230 C 1060 230, 1050 230, 1080 230"/>
-      <circle r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-      <circle r="6"><animateMotion dur="1.4s" begin=".8s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-    </svg>
-
-    <div class="phone" style="left:70px;top:0;width:250px;height:470px;border-radius:44px;padding:10px">
-      <div class="screen" style="border-radius:35px">
-        <div class="sh" style="padding:42px 14px 10px;gap:8px"><div class="av" style="width:28px;height:28px;font-size:13px">T</div><div><b style="font-size:13px">Assistant</b><small style="font-size:10px">Sources officielles</small></div></div>
-        <div class="chat" style="padding:12px 10px;justify-content:flex-start">
-          <div class="answer compact">
-            <div class="a-head"><span class="dot"></span>Lois &amp; droits</div>
-            <div class="a-text">Un licenciement qui ignore la procédure de la loi 90-11 peut être contesté.<sup>1</sup></div>
-            <div class="cite"><span class="n">1</span><span class="src"><b>Loi 90-11</b> · Art. 73</span></div>
-            <div class="conf">Confiance <span class="bars"><i class="on"></i><i class="on"></i><i></i></span><b>Moyenne</b></div>
-            <div class="nxt">→ 3 avocats près de Blida</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="cap r" style="left:0;top:486px;width:390px;--d:4"><b>Pour Yasmine</b><small>Appli mobile · gratuite au départ</small></div>
-
-    <div class="core">
-      <div class="ring"></div><div class="ring r2"></div>
-      <div class="disk"><div><b>IA sourcée</b><small>AR · FR</small></div></div>
-      <span class="route pop" style="left:50%;top:0;--d:5">Démarche</span>
-      <span class="route pop" style="left:100%;top:50%;--d:6">Info juridique</span>
-      <span class="route pop" style="left:50%;top:100%;--d:7">Document</span>
-      <span class="route esc pop" style="left:0;top:50%;--d:8">Vers un pro</span>
-    </div>
-    <div class="cap r" style="left:590px;top:486px;width:500px;--d:5"><b>Une seule IA</b><small>Textes officiels · sourcé ou silencieux</small></div>
-
-    <div class="laptop" style="left:1080px;top:30px;width:600px">
-      <div class="lscreen"><div class="lview" style="height:350px;grid-template-columns:140px 1fr">
-        <div class="lside"><span class="wm" data-app-name></span><span class="on">Demandes <em>3</em></span><span>Dossiers</span><span>Assistant</span><span>Pièces</span><span>Textes officiels</span></div>
-        <div class="lmain">
-          <h4>Demandes <small>3 nouvelles</small></h4>
-          <div class="lrow r" style="--d:6"><b>Licenciement sans préavis</b><span class="pill">Avocat</span><small>Blida · Droit du travail</small><span class="consent">✓ Consentement</span></div>
-          <div class="lrow r" style="--d:7"><b>Achat d'un appartement</b><span class="pill no">Notaire</span><small>Alger · Immobilier</small><span class="consent">✓ Consentement</span></div>
-          <div class="lrow r" style="--d:8"><b>Salaires impayés</b><span class="pill">Avocat</span><small>Oran · Droit du travail</small><span class="consent">✓ Consentement</span></div>
-        </div>
-      </div></div>
-      <div class="lbase"></div>
-    </div>
-    <div class="cap r" style="left:1130px;top:486px;width:500px;--d:6"><b>Pour Maître Karim</b><small>Appli web · abonnement Pro</small></div>
-  </div>
-
-  <div class="pro-strip r" style="--d:9;bottom:46px"><svg class="i"><use href="#i-users"/></svg><span><b>Chacun trouve ce qu'il cherche</b> : le citoyen comprend et agit, le professionnel reçoit et traite. Sans changer d'application.</span></div>
-</section>
-
-<!-- ============ 5 · POINT 1 · LE S12 (Acte II) ============ -->
-<section class="slide t-light" data-notes="Reprenons la semaine de Yasmine, avec Tajma3t dans sa poche. Point 1 : le S12. Elle demande comment l'obtenir : les étapes, les pièces à fournir et où aller, avec la page officielle citée et un niveau de confiance. Puis elle envoie le formulaire et sa carte d'identité : il revient rempli, chaque champ montre d'où il vient, son nom est copié tel quel, et elle vérifie tout avant de télécharger. Elle part avec un dossier complet : un seul passage au guichet. Tajma3t, c'est le réflexe avant de payer une pénalité.">
+<!-- ============ 3 · POINT 1 · LE S12 (Acte II) ============ -->
+<section class="slide t-light" data-notes="Voici Tajma3t, dans la poche de Yasmine. Premier point : le S12. Elle demande comment l'obtenir : les étapes, les pièces à fournir et où aller, avec la page officielle citée et un niveau de confiance. Puis elle envoie le formulaire et sa carte d'identité : il revient rempli, chaque champ montre d'où il vient, son nom est copié tel quel, et elle vérifie tout avant de télécharger. Elle part avec un dossier complet : un seul passage au guichet. Tajma3t, c'est le réflexe avant de payer une pénalité.">
   <div class="orb" style="--x:1080px;--y:-260px;--w:1150px;--c:rgba(0,98,51,.10)"></div>
   <div class="orb2" style="--x:-240px;--y:700px;--w:820px;--c:rgba(210,16,52,.07)"></div>
   <svg class="star" style="--x:1560px;--y:-240px;--w:520px;--r:75deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>04</b>Acte II · Point 1 · Le S12</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>02</b>Acte II · Appli mobile · Le S12</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0;font-size:64px">Le S12, <em>juste du premier coup.</em></h2>
@@ -837,15 +752,15 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   <div class="reflex r" style="--d:6"><span class="wm" data-app-name></span><span>,&nbsp;<em>le réflexe avant de payer une pénalité.</em></span></div>
 </section>
 
-<!-- ============ 6 · POINT 2 · LE LICENCIEMENT (Acte II) ============ -->
-<section class="slide t-dark" data-notes="Point 2 : jeudi, le licenciement. Yasmine pose sa question. L'appli cite la loi 90-11, article 73, avec la date, le lien et un niveau de confiance, puis pose quatre questions, comme le ferait un avocat. Et elle le dit clairement : c'est sérieux, il vous faut un avocat. Elle voit trois avocats en droit du travail à Blida, choisit Maître Karim et donne son consentement. Son brief part vers l'appli web de Karim. Rien n'est partagé sans son accord.">
+<!-- ============ 4 · POINT 2 · LE LICENCIEMENT (Acte II) ============ -->
+<section class="slide t-dark" data-notes="Deuxième point : jeudi, le licenciement. Yasmine pose sa question. L'appli cite la loi 90-11, article 73, avec la date, le lien et un niveau de confiance, puis pose quatre questions, comme le ferait un avocat. Et elle le dit clairement : c'est sérieux, il vous faut un avocat. Elle voit trois avocats en droit du travail à Blida, choisit Maître Karim et donne son consentement. Son brief part vers l'appli web de Karim. Rien n'est partagé sans son accord.">
   <div class="orb" style="--x:620px;--y:420px;--w:1350px;--c:rgba(60,210,135,.26)"></div>
   <div class="orb2" style="--x:1480px;--y:-320px;--w:820px;--c:rgba(210,16,52,.24)"></div>
   <svg class="star" style="--x:1500px;--y:-260px;--w:620px;--r:90deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>05</b>Acte II · Point 2 · Le licenciement</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>03</b>Acte II · Appli mobile · Le licenciement</span></div>
 
   <div class="body">
-    <h2 class="h r" style="--d:0">Licenciée sans préavis :<br><em>Yasmine trouve Karim.</em></h2>
+    <h2 class="h r" style="--d:0">Licenciée sans préavis :<br><em>il lui faut un avocat.</em></h2>
   </div>
 
   <div class="journey">
@@ -913,12 +828,53 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 7 · APPLI WEB · LE PARCOURS PRO (Acte II) ============ -->
-<section class="slide t-light" style="background:var(--mist)" data-notes="Passons de l'autre côté, sur l'appli web de Maître Karim. Le brief arrive dans sa boîte de demandes : il accepte en une minute, et la demande devient un dossier. Tout est déjà là : faits, parties, pièces, et les articles cités avec leur lien officiel. Un clic, et la première mise en demeure est rédigée en moins de 30 secondes, en ne citant que les articles du brief. Il la relit, la modifie, l'exporte en PDF et l'envoie. Pour la première fois, la première question du citoyen devient la première action du professionnel.">
+<!-- ============ 5 · MAÎTRE KARIM (Acte II) ============ -->
+<section class="slide t-light" data-notes="Yasmine a choisi Maître Karim. Passons de l'autre côté du bureau : Karim, avocat à Blida, un personnage fictif. Aujourd'hui, ses clients arrivent trop tard, avec des dossiers incomplets. Sa première heure sert à reconstituer les faits. Ses outils : WhatsApp, Excel, un agenda papier, des modèles Word. Aucun logiciel pensé pour sa pratique. Yasmine cherchait un avocat, Karim des clients prêts. Désormais, ils se trouvent.">
+  <div class="orb" style="--x:980px;--y:260px;--w:1250px;--c:rgba(0,98,51,.10)"></div>
+  <div class="orb2" style="--x:-320px;--y:-240px;--w:820px;--c:rgba(210,16,52,.08)"></div>
+  <svg class="star" style="--x:1560px;--y:-210px;--w:540px;--r:45deg"><use href="#star"/></svg>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>04</b>Acte II · Maître Karim</span></div>
+
+  <div class="body">
+    <h2 class="h r" style="--d:0;font-size:70px">Maître Karim.<br><em>De l'autre côté du bureau.</em></h2>
+  </div>
+
+  <div class="day">
+    <div class="persona r" style="--d:1"><div class="ava k">K</div><div><b>Maître Karim</b><small>Avocat à Blida · personnage fictif</small></div></div>
+    <ul class="xl">
+      <li class="r" style="--d:2"><svg class="i"><use href="#i-x"/></svg>Des clients qui arrivent trop tard, quand le problème a grossi</li>
+      <li class="r" style="--d:3"><svg class="i"><use href="#i-x"/></svg>Des dossiers incomplets, des pièces qui manquent</li>
+      <li class="r" style="--d:4"><svg class="i"><use href="#i-x"/></svg>La première heure passée à reconstituer les faits</li>
+      <li class="r" style="--d:5"><svg class="i"><use href="#i-x"/></svg>Les mêmes courriers, rédigés à la main, encore et encore</li>
+    </ul>
+  </div>
+
+  <div class="tools">
+    <span class="label r" style="--d:2">Ses outils aujourd'hui</span>
+    <div class="tool pop" style="--x:0px;--y:10px;--r:-4deg;--d:3"><div style="--t:6s"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</div></div>
+    <div class="tool pop" style="--x:440px;--y:0px;--r:3deg;--d:4"><div style="--t:7s;--fx:-6px"><svg class="i"><use href="#i-grid"/></svg>Excel</div></div>
+    <div class="tool pop" style="--x:0px;--y:190px;--r:-2deg;--d:5"><div style="--t:5.5s"><svg class="i"><use href="#i-phone"/></svg>Appels &amp; SMS</div></div>
+    <div class="tool pop" style="--x:610px;--y:180px;--r:-3deg;--d:6"><div style="--t:6.4s;--fy:8px"><svg class="i"><use href="#i-file"/></svg>Modèles Word</div></div>
+    <div class="tool pop" style="--x:60px;--y:340px;--r:3deg;--d:7"><div style="--t:5.8s"><svg class="i"><use href="#i-cal"/></svg>Agenda papier</div></div>
+    <div class="tool pop" style="--x:450px;--y:345px;--r:-2deg;--d:8"><div style="--t:6.8s;--fx:6px"><svg class="i"><use href="#i-folder"/></svg>Classeurs papier</div></div>
+    <div class="nosoft pop" style="--d:10">Aucun logiciel pensé pour la pratique algérienne.</div>
+  </div>
+
+  <div class="miss r" style="--d:9">
+    <div class="ava y vt-y" style="--a:60px">Y</div>
+    <span class="t">Yasmine cherche un avocat.</span>
+    <div class="gap met"><span class="xx"><svg class="i"><use href="#i-check"/></svg></span><small>Désormais, ils se trouvent.</small></div>
+    <span class="t">Karim cherche des clients prêts.</span>
+    <div class="ava k vt-k" style="--a:60px">K</div>
+  </div>
+</section>
+
+<!-- ============ 6 · APPLI WEB · LE PARCOURS PRO (Acte II) ============ -->
+<section class="slide t-light" style="background:var(--mist)" data-notes="Avec Tajma3t, tout change pour Karim. Sur son appli web, le brief de Yasmine arrive dans sa boîte de demandes : il accepte en une minute, et la demande devient un dossier. Tout est déjà là : faits, parties, pièces, et les articles cités avec leur lien officiel. Un clic, et la première mise en demeure est rédigée en moins de 30 secondes, en ne citant que les articles du brief. Il la relit, la modifie, l'exporte en PDF et l'envoie. Pour la première fois, la première question du citoyen devient la première action du professionnel.">
   <div class="orb" style="--x:1080px;--y:-260px;--w:1150px;--c:rgba(0,98,51,.11)"></div>
   <div class="orb2" style="--x:-260px;--y:620px;--w:820px;--c:rgba(210,16,52,.08)"></div>
   <svg class="star" style="--x:1580px;--y:-220px;--w:520px;--r:100deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>06</b>Acte II · Appli web · Maître Karim</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>05</b>Acte II · Appli web · Le brief</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0;font-size:64px">Chez Maître Karim : <em>du brief à l'action.</em></h2>
@@ -995,12 +951,101 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 8 · CONFIANCE (Acte II) ============ -->
+<!-- ============ 7 · APPLI WEB · TOUT LE CABINET (Acte II) ============ -->
+<section class="slide t-dark" data-notes="Et au-delà du dossier de Yasmine, voici tout ce que le site apporte à Karim, face à chacun de ses problèmes. La boîte de briefs : des clients qui arrivent tôt, avec un dossier clair. Le résumé de dossier : fini la première heure à reconstituer les faits. La recherche juridique, toujours sourcée. Les premiers jets de courriers, rédigés depuis le brief. La préparation du rendez-vous. Pour les notaires, la liste des pièces par acte, les manquants signalés avant le rendez-vous. Et le suivi : dossiers, rendez-vous, échéances et messages au même endroit, à la place de WhatsApp, Excel et l'agenda papier. Le tout dans un abonnement Pro mensuel.">
+  <div class="orb" style="--x:1150px;--y:-220px;--w:1250px;--c:rgba(60,210,135,.26)"></div>
+  <div class="orb2" style="--x:-300px;--y:640px;--w:860px;--c:rgba(210,16,52,.22)"></div>
+  <svg class="star" style="--x:-200px;--y:-220px;--w:560px;--r:120deg"><use href="#star"/></svg>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>06</b>Acte II · Appli web · Tout le cabinet</span></div>
+
+  <div class="body">
+    <h2 class="h r" style="--d:0;font-size:68px">Le site de Maître Karim :<br><em>tout son cabinet au même endroit.</em></h2>
+  </div>
+  <div class="persona r" style="--d:1;position:absolute;right:120px;top:196px"><div class="ava k vt-k" style="--a:64px">K</div><div><b>Maître Karim</b><small>Avocat à Blida · abonnement Pro</small></div></div>
+
+  <div class="feats">
+    <div class="fc r" style="--d:2"><div class="fh"><span class="ico"><svg class="i"><use href="#i-brief"/></svg></span><small>Demandes</small></div><h3>Boîte de briefs</h3><p>Des demandes structurées et consenties. Accepter ou décliner en une minute.</p><span class="was"><svg class="i"><use href="#i-x"/></svg>Fini les clients qui arrivent trop tard</span></div>
+    <div class="fc r" style="--d:3"><div class="fh"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><small>Dossiers</small></div><h3>Résumé de dossier</h3><p>Un long dossier condensé en faits clés, dates et parties.</p><span class="was"><svg class="i"><use href="#i-x"/></svg>Fini l'heure passée à reconstituer les faits</span></div>
+    <div class="fc r" style="--d:4"><div class="fh"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><small>Assistant</small></div><h3>Recherche juridique</h3><p>Des réponses tirées du corpus officiel : chaque affirmation avec son texte et son article.</p><span class="plus"><svg class="i"><use href="#i-check"/></svg>Sourcé ou silencieux</span></div>
+    <div class="fc r" style="--d:5"><div class="fh"><span class="ico"><svg class="i"><use href="#i-form"/></svg></span><small>Rédaction</small></div><h3>Premiers jets</h3><p>Mises en demeure, courriers, requêtes et contrats, rédigés à partir du brief.</p><span class="was"><svg class="i"><use href="#i-x"/></svg>Fini les mêmes courriers à la main</span></div>
+    <div class="fc r" style="--d:6"><div class="fh"><span class="ico"><svg class="i"><use href="#i-help"/></svg></span><small>Consultation</small></div><h3>Préparer le rendez-vous</h3><p>Les questions à poser et les points à clarifier, avant et pendant l'entretien.</p><span class="plus"><svg class="i"><use href="#i-check"/></svg>Construit depuis le brief</span></div>
+    <div class="fc r" style="--d:7"><div class="fh"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span><small>Pièces · notaires</small></div><h3>Dossier complet</h3><p>La liste des pièces par type d'acte ; les manquants signalés avant le rendez-vous.</p><span class="was"><svg class="i"><use href="#i-x"/></svg>Fini les dossiers incomplets</span></div>
+    <div class="fc r" style="--d:8"><div class="fh"><span class="ico"><svg class="i"><use href="#i-cal"/></svg></span><small>Suivi</small></div><h3>Tout au même endroit</h3><p>Dossiers et statuts, rendez-vous, échéances, messages clients.</p><span class="was"><svg class="i"><use href="#i-x"/></svg>Fini WhatsApp, Excel et l'agenda papier</span></div>
+    <div class="fc promise r" style="--d:9"><small class="lbl">La promesse</small><h3>Des clients qui arrivent prêts. <em>Un travail courant plus rapide.</em></h3><p>Abonnement Pro mensuel.</p></div>
+  </div>
+</section>
+
+<!-- ============ 8 · LE GUIDE (Acte II) ============ -->
+<section class="slide t-light" style="background:var(--mist)" data-notes="Récapitulons. Tajma3t est un guide, pas un héros : les héros, ce sont Yasmine et Karim. Un seul écosystème : une appli mobile pour le citoyen, une appli web pour le professionnel, et au milieu une IA qui ne parle qu'à partir des textes officiels. Chacun trouve ce qu'il cherche, sans changer d'application.">
+  <div class="orb" style="--x:420px;--y:180px;--w:1100px;--c:rgba(0,98,51,.11)"></div>
+  <div class="orb2" style="--x:1380px;--y:560px;--w:820px;--c:rgba(210,16,52,.08)"></div>
+  <svg class="star" style="--x:620px;--y:300px;--w:680px;--r:60deg"><use href="#star"/></svg>
+  <div class="top"><span></span><span class="kicker"><b>07</b>Acte II · Le guide</span></div>
+
+  <div class="guide-head">
+    <span class="label r" style="--d:0">Un seul guide</span>
+    <div class="lg"><span class="wm vt-logo" data-app-name></span><span class="ar r" lang="ar" dir="rtl" style="--d:2">تجماعت</span></div>
+  </div>
+  <h2 class="h guide-title r" style="--d:2">Un seul écosystème, construit autour <em>du client et du professionnel.</em></h2>
+
+  <div class="eco" style="top:390px">
+    <svg class="links" viewBox="0 0 1680 520" preserveAspectRatio="none">
+      <path id="l1" d="M330 230 C 480 230, 520 230, 670 230"/>
+      <path id="l2" d="M1010 230 C 1060 230, 1050 230, 1080 230"/>
+      <circle r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="1.4s" begin=".8s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+    </svg>
+
+    <div class="phone" style="left:70px;top:0;width:250px;height:470px;border-radius:44px;padding:10px">
+      <div class="screen" style="border-radius:35px">
+        <div class="sh" style="padding:42px 14px 10px;gap:8px"><div class="av" style="width:28px;height:28px;font-size:13px">T</div><div><b style="font-size:13px">Assistant</b><small style="font-size:10px">Sources officielles</small></div></div>
+        <div class="chat" style="padding:12px 10px;justify-content:flex-start">
+          <div class="answer compact">
+            <div class="a-head"><span class="dot"></span>Lois &amp; droits</div>
+            <div class="a-text">Un licenciement qui ignore la procédure de la loi 90-11 peut être contesté.<sup>1</sup></div>
+            <div class="cite"><span class="n">1</span><span class="src"><b>Loi 90-11</b> · Art. 73</span></div>
+            <div class="conf">Confiance <span class="bars"><i class="on"></i><i class="on"></i><i></i></span><b>Moyenne</b></div>
+            <div class="nxt">→ 3 avocats près de Blida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap r" style="left:0;top:486px;width:390px;--d:4"><b>Pour Yasmine</b><small>Appli mobile · gratuite au départ</small></div>
+
+    <div class="core">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="disk"><div><b>IA sourcée</b><small>AR · FR</small></div></div>
+      <span class="route pop" style="left:50%;top:0;--d:5">Démarche</span>
+      <span class="route pop" style="left:100%;top:50%;--d:6">Info juridique</span>
+      <span class="route pop" style="left:50%;top:100%;--d:7">Document</span>
+      <span class="route esc pop" style="left:0;top:50%;--d:8">Vers un pro</span>
+    </div>
+    <div class="cap r" style="left:590px;top:486px;width:500px;--d:5"><b>Une seule IA</b><small>Textes officiels · sourcé ou silencieux</small></div>
+
+    <div class="laptop" style="left:1080px;top:30px;width:600px">
+      <div class="lscreen"><div class="lview" style="height:350px;grid-template-columns:140px 1fr">
+        <div class="lside"><span class="wm" data-app-name></span><span class="on">Demandes <em>3</em></span><span>Dossiers</span><span>Assistant</span><span>Pièces</span><span>Textes officiels</span></div>
+        <div class="lmain">
+          <h4>Demandes <small>3 nouvelles</small></h4>
+          <div class="lrow r" style="--d:6"><b>Licenciement sans préavis</b><span class="pill">Avocat</span><small>Blida · Droit du travail</small><span class="consent">✓ Consentement</span></div>
+          <div class="lrow r" style="--d:7"><b>Achat d'un appartement</b><span class="pill no">Notaire</span><small>Alger · Immobilier</small><span class="consent">✓ Consentement</span></div>
+          <div class="lrow r" style="--d:8"><b>Salaires impayés</b><span class="pill">Avocat</span><small>Oran · Droit du travail</small><span class="consent">✓ Consentement</span></div>
+        </div>
+      </div></div>
+      <div class="lbase"></div>
+    </div>
+    <div class="cap r" style="left:1130px;top:486px;width:500px;--d:6"><b>Pour Maître Karim</b><small>Appli web · abonnement Pro</small></div>
+  </div>
+
+  <div class="pro-strip r" style="--d:9;bottom:46px"><svg class="i"><use href="#i-users"/></svg><span><b>Chacun trouve ce qu'il cherche</b> : le citoyen comprend et agit, le professionnel reçoit et traite. Sans changer d'application.</span></div>
+</section>
+
+<!-- ============ 9 · CONFIANCE (Acte II) ============ -->
 <section class="slide t-ink s7" data-notes="Pourquoi nous faire confiance ? Notre règle : sourcé ou silencieux. Chaque réponse montre son texte, son article, sa date, son lien et un niveau de confiance. Si la source est faible, nous le disons et passons la main à un professionnel. Sur scène, nous poserons exprès une question hors sujet : vous la verrez refusée.">
   <div class="orb" style="--x:-240px;--y:280px;--w:1150px;--c:rgba(0,140,72,.30)"></div>
   <div class="orb2" style="--x:1300px;--y:-320px;--w:900px;--c:rgba(210,16,52,.16)"></div>
   <svg class="star" style="--x:1480px;--y:640px;--w:620px;--r:135deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>07</b>Acte II · Confiance</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>08</b>Acte II · Confiance</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0">Sourcé <em>ou silencieux.</em></h2>
@@ -1030,12 +1075,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 9 · NOTRE DIFFÉRENCE (Acte II) ============ -->
+<!-- ============ 10 · NOTRE DIFFÉRENCE (Acte II) ============ -->
 <section class="slide t-light" data-notes="Pourquoi nous, et pas les autres ? Soyons justes : les questions-réponses juridiques sourcées existent et sont bonnes. C'est notre socle, pas notre avantage. Les chatbots devinent ; les annuaires listent des noms. Personne d'autre ne réunit le citoyen et le professionnel dans un même écosystème, d'une réponse citée jusqu'à un brief consenti dans la boîte de l'avocat.">
   <div class="orb" style="--x:1260px;--y:300px;--w:1000px;--c:rgba(0,98,51,.10)"></div>
   <div class="orb2" style="--x:-260px;--y:700px;--w:720px;--c:rgba(210,16,52,.08)"></div>
   <svg class="star" style="--x:-220px;--y:-220px;--w:560px;--r:112deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>08</b>Acte II · Notre différence</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>09</b>Acte II · Notre différence</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0;font-size:64px">Les autres répondent à la question.<br><em>Nous la menons jusqu'à l'action.</em></h2>
@@ -1057,12 +1102,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 10 · LE NOUVEAU MONDE (Acte III) ============ -->
+<!-- ============ 11 · LE NOUVEAU MONDE (Acte III) ============ -->
 <section class="slide t-light" style="background:var(--mist)" data-notes="Le nouveau monde. Yasmine comprend ses droits en deux minutes, son dossier est juste du premier coup, elle choisit le bon avocat. Karim reçoit des clients prêts et rédige en quelques secondes. Et l'Algérie gagne un droit utilisable, pas seulement publié : moins de pénalités payées par ignorance, moins de files aux guichets. Gratuit pour les citoyens au départ, abonnement pour les professionnels.">
   <div class="orb" style="--x:1080px;--y:-260px;--w:1150px;--c:rgba(0,98,51,.11)"></div>
   <div class="orb2" style="--x:-240px;--y:700px;--w:820px;--c:rgba(210,16,52,.08)"></div>
   <svg class="star" style="--x:-150px;--y:-150px;--w:440px;--r:160deg"><use href="#star"/></svg>
-  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>09</b>Acte III · Le nouveau monde</span></div>
+  <div class="top"><span class="wm vt-logo" data-app-name></span><span class="kicker"><b>10</b>Acte III · Le nouveau monde</span></div>
 
   <div class="body">
     <h2 class="h r" style="--d:0">Le nouveau monde :<br><em>chacun y gagne.</em></h2>
@@ -1105,12 +1150,12 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
   </div>
 </section>
 
-<!-- ============ 11 · LA SUITE (Acte III) ============ -->
+<!-- ============ 12 · LA SUITE (Acte III) ============ -->
 <section class="slide t-dark" data-notes="Revenez à la phrase du début. On nous dit : nul n'est censé ignorer la loi. Nous disons : nul ne devrait payer le prix de l'ignorer. Tajmaât, c'est l'assemblée où la communauté se réunit pour régler ses affaires. Nous l'apportons sur chaque téléphone en Algérie. Place à la démo : Yasmine, le S12, le licenciement, Maître Karim.">
   <div class="orb" style="--x:950px;--y:-60px;--w:1350px;--c:rgba(60,210,135,.30)"></div>
   <div class="orb2" style="--x:-260px;--y:620px;--w:900px;--c:rgba(210,16,52,.24)"></div>
   <svg class="star" style="--x:1250px;--y:260px;--w:900px;--r:180deg"><use href="#star"/></svg>
-  <div class="top"><span></span><span class="kicker"><b>10</b>Acte III · La suite</span></div>
+  <div class="top"><span></span><span class="kicker"><b>11</b>Acte III · La suite</span></div>
 
   <div class="road">
     <div class="label r" style="--d:0;color:#fff">Feuille de route</div>
@@ -1134,7 +1179,7 @@ html.no-vt .slide.active{animation:fallback-in .6s var(--ease)}
 <div class="progress" id="progress"></div>
 <nav class="hud" aria-label="Navigation des diapositives">
   <button id="prev" aria-label="Diapositive précédente"><svg class="i"><use href="#i-left"/></svg></button>
-  <span class="cnt" id="cnt">1 / 11</span>
+  <span class="cnt" id="cnt">1 / 12</span>
   <button id="next" aria-label="Diapositive suivante"><svg class="i"><use href="#i-right"/></svg></button>
   <button id="fs" aria-label="Plein écran" title="Plein écran (F)">⛶</button>
 </nav>
